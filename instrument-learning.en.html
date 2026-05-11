@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instrument Learning — Competitive &amp; Related Work Landscape (all instruments)</title>
+<style>
+  :root {
+    --bg:#fff; --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --thead:#f6f6f6;
+    --green:#d8f0d6; --yellow:#fdf3cf; --red:#f9d8d8; --gray:#ededed; --blue:#dbe7f5;
+  }
+  *{box-sizing:border-box}
+  body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+       color:var(--fg);background:var(--bg);margin:0;padding:28px 32px;max-width:1800px}
+  h1{font-size:28px;margin:0 0 4px}
+  h2{font-size:22px;margin:40px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:20px 0 6px;color:#243561}
+  h4{font-size:14px;margin:0 0 2px}
+  .subtitle{color:var(--muted);margin:0 0 16px}
+  .toc{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0 0;font-size:13px}
+  .toc a{margin-right:14px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 14px;background:#fafafa;
+          border:1px solid var(--line);border-radius:8px;margin:12px 0;font-size:13px}
+  .legend .key{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:4px;border:1px solid #00000010}
+  .y{background:var(--green)}.p{background:var(--yellow)}.n{background:var(--red)}.na{background:var(--gray);color:var(--muted)}.i{background:var(--blue)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 24px}
+  table{border-collapse:collapse;width:100%;min-width:1750px}
+  th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 9px;
+        vertical-align:top;font-size:12.5px}
+  thead th{background:var(--thead);position:sticky;top:0;z-index:2;text-align:left;
+           font-weight:600;font-size:12px;white-space:nowrap}
+  tbody th{background:#fafafa;position:sticky;left:0;z-index:1;text-align:left;
+           font-weight:600;min-width:200px;max-width:220px}
+  tbody th small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+  tbody tr.cat-row td, tbody tr.cat-row th{background:#eef1f6;font-weight:600;color:#243561}
+  td.y{background:var(--green)}td.p{background:var(--yellow)}td.n{background:var(--red)}
+  td.na{background:var(--gray);color:var(--muted)}
+  .profile{border-left:3px solid #c0c8d0;padding:8px 14px;margin:8px 0;background:#fbfbfb}
+  .profile .meta{color:var(--muted);font-size:12px;margin:0 0 6px}
+  .profile p{margin:4px 0;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+  .note{background:#fff7e6;border:1px solid #f1d089;border-radius:6px;padding:10px 14px;
+        font-size:13px;margin:16px 0}
+  .refs{font-size:12.5px;color:#333}
+  .refs li{margin:3px 0}
+  code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:12px}
+  a{color:#2056b8}
+  ul,ol{padding-left:22px}
+  .pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#eef1f6;color:#324760;margin-left:4px}
+  .pill.q1{background:#d6efe0;color:#1f5a36}
+  .pill.acad{background:#fde9d4;color:#7a4a14}
+  .small{font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<h1>Instrument Learning — Competitive &amp; Related Work Landscape (all instruments)</h1>
+<p class="subtitle">Survey of commercial apps and academic systems for real-time instrument-practice feedback across <strong>piano, guitar, violin, voice, drums, wind/brass</strong> · 2026-05-11 · companion to <code>competitors.en.html</code> (which focuses on piano alone)</p>
+
+<div class="toc">
+  <strong>Jump to:</strong>
+  <a href="#methodology">Methodology</a>
+  <a href="#dimensions">Comparison dimensions</a>
+  <a href="#commercial-table">Commercial apps · table</a>
+  <a href="#commercial-profiles">Commercial apps · profiles</a>
+  <a href="#academic-table">Academic systems · table</a>
+  <a href="#academic-profiles">Academic systems · profiles</a>
+  <a href="#takeaways">Takeaways for Piano Coach</a>
+  <a href="#refs">References</a>
+  <a href="#verification">Verification log</a>
+</div>
+
+<h2 id="methodology">1. Methodology &amp; scope</h2>
+<p>This document is the multi-instrument extension of the piano-focused <code>competitors.en.html</code>. Same methodology — for commercial products, claims are cross-verified against vendor docs <em>and</em> independent third-party reviews; for academic systems, primary publications in Q1/Q2 venues + ACM CHI/TEI/UIST + ISMIR were prioritised.</p>
+<ul>
+  <li><strong>Instruments covered:</strong> Piano / Keys, Guitar / Bass / Ukulele, Violin / Strings, Voice / Singing, Drums / Percussion, Wind / Brass (woodwind, brass, recorder). Piano-only products are summarised here briefly — see <code>competitors.en.html</code> for the full piano deep-dive.</li>
+  <li><strong>Inclusion criterion:</strong> the product/system must operate <em>against a score or reference</em> (knows what should be played). Pure tuners, theory drills, ear-training flashcards, and generic karaoke without scoring are out of scope.</li>
+  <li><strong>Why bother with non-piano:</strong> three reasons. (1) Some core techniques in the piano domain (e.g. Yousician's mic pitch detection) originated as guitar tech; (2) violin/voice systems show what intonation-grade feedback looks like beyond discrete-pitch instruments; (3) the multi-instrument umbrella platforms (SmartMusic, Tonara, Tomplay, Soundslice, Yousician) define the actual product-design constraints PC competes inside.</li>
+</ul>
+
+<div class="note">
+  <strong>Confidence caveat.</strong> Coverage is broader than the piano doc, so per-cell verification is lighter. Each cell was checked against at least one independent source beyond vendor marketing. See <a href="#verification">Verification log</a> for confidence ratings per row.
+</div>
+
+<h2 id="dimensions">2. Comparison dimensions</h2>
+<p>Same 15 dimensions as the piano comparison, with one addition (<em>Instruments supported</em>) and minor instrument-specific reinterpretation:</p>
+<ol>
+  <li><strong>Instruments supported</strong> — primary categorical column. Piano (Pno), Guitar / bass / ukulele (Gtr / Bass / Uke), Violin / strings (Vln), Voice / singing (Voc), Drums / percussion (Drm), Wind / brass (Wnd).</li>
+  <li><strong>Feedback Type</strong> — what is judged? <em>P</em>itch / <em>T</em>iming-onset / <em>D</em>uration / <em>E</em>xplanatory text. For voice / strings, "pitch" also implies intonation (cents-level). For drums, "pitch" maps to which drum / pad was hit.</li>
+  <li><strong>Multi-difficulty</strong> — multiple arrangements of the same piece per skill level.</li>
+  <li><strong>Loop</strong> — segment / measure loop.</li>
+  <li><strong>Wait Mode</strong> — pause until the correct note / pitch / hit is played.</li>
+  <li><strong>Teacher integration</strong> — separate teacher console, gradebook, assignment flow.</li>
+  <li><strong>Input modality</strong> — MIDI / line-in / microphone / camera.</li>
+  <li><strong>Polyphony / coordination</strong> — supports chordal or simultaneous-event playing (piano two hands, guitar chords, drum-kit multi-limb).</li>
+  <li><strong>Score source</strong> — built-in library / MusicXML / MIDI / TAB / lead-sheet / user upload.</li>
+  <li><strong>Visualization</strong> — staff / TAB / piano roll / falling notes / fretboard / lyrics.</li>
+  <li><strong>Fingering / hand display</strong> — instrument-specific: piano fingering numbers, guitar fretboard finger markers, violin bowing/fingering, wind fingering charts, drum sticking (L/R).</li>
+  <li><strong>Tempo control</strong> — variable speed.</li>
+  <li><strong>Post-practice report</strong> — analytics, longitudinal tracking.</li>
+  <li><strong>Platform</strong> — iOS / Android / Web / Desktop / VR.</li>
+  <li><strong>Pricing</strong> — free / subscription / one-time / school licence.</li>
+  <li><strong>Target user</strong> — self-learner / student+teacher / school / pro / researcher.</li>
+</ol>
+
+<div class="legend">
+  <span><span class="key y"></span>Yes / full</span>
+  <span><span class="key p"></span>Partial / caveats</span>
+  <span><span class="key n"></span>No</span>
+  <span><span class="key na"></span>N/A or unknown</span>
+  <span>"P / T / D / E" = Pitch (intonation) / Timing-onset / Duration / Explanatory text</span>
+</div>
+
+<h2 id="commercial-table">3. Commercial apps — comparison table</h2>
+<p class="small">Rows grouped by instrument-coverage category. Piano-only products are noted briefly and the full picture is in <code>competitors.en.html</code>.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+  <th>Product</th>
+  <th>Instruments</th>
+  <th>Feedback (P·T·D·E)</th>
+  <th>Multi-difficulty</th>
+  <th>Loop</th>
+  <th>Wait Mode</th>
+  <th>Teacher</th>
+  <th>Input</th>
+  <th>Polyphony / coord.</th>
+  <th>Score source</th>
+  <th>Visualization</th>
+  <th>Fingering / hand display</th>
+  <th>Tempo</th>
+  <th>Practice report</th>
+  <th>Platform</th>
+  <th>Pricing</th>
+  <th>Target user</th>
+</tr></thead>
+<tbody>
+
+<tr class="cat-row"><th colspan="17">A · Multi-instrument umbrella platforms</th></tr>
+
+<tr>
+  <th>SmartMusic / MakeMusic Cloud<small>MakeMusic — education incumbent</small></th>
+  <td>Pno, Gtr, Vln/strings, Voc, Drm, <strong>Wnd/Brass</strong> — band/orchestra/choir is the core market</td>
+  <td class="y">P·T·D·<span class="p">e</span><br><small>Green/red noteheads; tolerance presets; per-instrument grading</small></td>
+  <td class="n">No multi-arrangement per piece</td>
+  <td class="y">Yes (measure loop)</td>
+  <td class="n">No pedagogical wait</td>
+  <td class="y">Full (gradebook, rubrics, Google Classroom)</td>
+  <td class="y">Mic (acoustic / wind / voice) + MIDI</td>
+  <td class="y">Yes</td>
+  <td>Large curated library (band/orchestra/choir/piano methods) + MusicXML</td>
+  <td>Standard 5-line staff</td>
+  <td class="p">◐ Fingering on score per published edition; <strong>wind/brass fingering charts</strong> are well-supported</td>
+  <td class="y">Yes</td>
+  <td class="y">Practice analytics, recordings, teacher review</td>
+  <td>Web · iOS · Android · Win/Mac</td>
+  <td>~US$40 / yr; school site licences</td>
+  <td>Schools, band/orchestra/choir</td>
+</tr>
+
+<tr>
+  <th>Yousician<small>Yousician Ltd., Finland</small></th>
+  <td>Pno, Gtr, Bass, Uke, Voc</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Mic-based; no duration grading (well-documented criticism)</small></td>
+  <td class="p">Limited per song; songs are graded</td>
+  <td class="y">Yes (Practice mode)</td>
+  <td class="n">No (pushes forward at tempo)</td>
+  <td class="n">No</td>
+  <td class="y">Mic or MIDI (per-instrument)</td>
+  <td class="y">Yes — supports two-hand piano + multi-string guitar chords</td>
+  <td>~1,500–10,000+ in-app songs (varies by instrument); no upload</td>
+  <td>Hybrid: piano-roll bars + simplified staff or TAB</td>
+  <td class="y">✓ Finger numbers on notes (piano); TAB-with-finger-hint (guitar)</td>
+  <td class="y">Yes</td>
+  <td class="p">Per-exercise stars/scores</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>~US$20 / mo</td>
+  <td>Self-learner across multiple instruments</td>
+</tr>
+
+<tr>
+  <th>Tonara<small>Tonara Ltd., Israel</small></th>
+  <td>Pno, Gtr, Vln, Drm, Wnd, Voc — 12+ instruments</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="p">e</span><br><small>A–D grade per dimension via "Compare Recording" (async)</small></td>
+  <td class="n">No</td>
+  <td class="na">N/A</td>
+  <td class="n">No</td>
+  <td class="y">Full — teacher-first design</td>
+  <td class="y">Microphone (post-hoc recording)</td>
+  <td class="y">Yes</td>
+  <td>Teacher uploads reference recordings + PDF/video; sheet music marketplace</td>
+  <td>PDF/image, not interactive</td>
+  <td class="n">✗ No interactive fingering layer</td>
+  <td class="na">N/A</td>
+  <td class="p">A–D scores aggregated; no per-note diagnostic</td>
+  <td>iOS · Android · Web</td>
+  <td>Student free; teacher ~US$15–30 / mo</td>
+  <td>Private music studios &amp; schools</td>
+</tr>
+
+<tr>
+  <th>Tomplay<small>Tombooks SA, Switzerland</small></th>
+  <td>Pno, Gtr, Vln/Vla/Vc, Voc, Wnd/Brass, Drm — 35+ instruments</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Wait Mode listens for correct notes via mic</small></td>
+  <td class="p">Each piece often published at multiple difficulty levels</td>
+  <td class="y">Yes (segment loop)</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes (Teachers &amp; Schools tier)</td>
+  <td class="y">Microphone (Wait Mode)</td>
+  <td class="y">Yes</td>
+  <td>~85,000 interactive scores with studio-quality backing audio (not MIDI)</td>
+  <td>Standard staff scrolling + tap-to-see-key/fret indicator</td>
+  <td class="y">✓ Official curated fingerings per edition (including bowings for strings, fingering charts for wind via PDFs)</td>
+  <td class="y">Yes (time-stretch w/o pitch change)</td>
+  <td class="p">Practice tools, not a graded report</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>~US$11–17 / mo</td>
+  <td>Adult amateur, music teacher, ensemble player</td>
+</tr>
+
+<tr>
+  <th>Soundslice<small>Adrian Holovaty et al., USA</small></th>
+  <td>Any (Pno, Gtr, Vln, Drm, Voc, Wnd…)</td>
+  <td class="n">No real-time listening — it's a <em>player</em></td>
+  <td class="p">User-uploaded variants common</td>
+  <td class="y">Yes — best-in-class snap-to-note loops</td>
+  <td class="n">No</td>
+  <td class="y">Studio / class accounts</td>
+  <td class="n">N/A (no listening)</td>
+  <td class="y">Yes (display only)</td>
+  <td>Author-uploaded scores; MusicXML + MIDI + recordings + sync points</td>
+  <td>Best-in-class interactive staff + TAB/piano-roll views</td>
+  <td class="y">✓ Fingering, bowing, drum sticking all renderable via MusicXML</td>
+  <td class="y">Yes (slow-down w/o pitch change)</td>
+  <td class="n">No</td>
+  <td>Web (mobile-responsive)</td>
+  <td>Free + creator subscription</td>
+  <td>Music teachers publishing interactive transcriptions</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">B · Guitar (electric / acoustic / bass / ukulele)</th></tr>
+
+<tr>
+  <th>Rocksmith+<small>Ubisoft</small></th>
+  <td>Gtr (electric / acoustic), Bass</td>
+  <td class="y">P·T·D·<span class="p">e</span><br><small>Real-time interactive feedback via line-in (1/4" guitar cable); judges pitch, timing, and chord identity</small></td>
+  <td class="y">Adaptive difficulty (dynamic difficulty adjustment per song)</td>
+  <td class="y">Yes (Riff Repeater)</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Guitar line-in via Rocksmith cable; mic supported (lower accuracy)</td>
+  <td class="y">Yes (chords, multi-string)</td>
+  <td>Subscription catalogue; no upload</td>
+  <td>Falling TAB on a virtual fretboard (no staff)</td>
+  <td class="y">✓ Fret + finger positions shown on virtual fretboard</td>
+  <td class="y">Yes</td>
+  <td class="p">Per-song accuracy, achievements</td>
+  <td>Win · macOS · iOS · Android</td>
+  <td>~US$15 / mo or one-time</td>
+  <td>Game-style adult learner; existing guitarists</td>
+</tr>
+
+<tr>
+  <th>Fender Play<small>Fender Musical Instruments Corp.</small></th>
+  <td>Gtr (electric / acoustic), Bass, Uke</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="p">e</span><br><small>"Feedback Mode" (Beta) records your attempt and scores pitch + rhythm with mistake highlighting — not strictly real-time but turn-around in seconds</small></td>
+  <td class="n">No multi-arrangement per song</td>
+  <td class="y">Loop within lessons</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone (mic-only for now)</td>
+  <td class="y">Yes</td>
+  <td>Built-in lesson + song catalogue</td>
+  <td>Video + chord diagrams + TAB</td>
+  <td class="y">✓ Chord diagrams + TAB with finger numbers; teacher hand position via video</td>
+  <td class="y">Yes</td>
+  <td class="p">Path completion</td>
+  <td>iOS · Android · Web</td>
+  <td>~US$10 / mo or US$90 / yr</td>
+  <td>Adult beginner</td>
+</tr>
+
+<tr>
+  <th>Simply Guitar (Simply / JoyTunes)<small>Israel</small></th>
+  <td>Gtr (acoustic / electric)</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Mic-based; reviewers describe feedback as "almost totally binary" (right note or not)</small></td>
+  <td class="p">Songs gated by skill level</td>
+  <td class="y">Yes</td>
+  <td class="p">Partial — early lessons gate on correct chord</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="y">Yes (chords)</td>
+  <td>Curated song library; no upload</td>
+  <td>Chord diagrams + simplified TAB</td>
+  <td class="y">✓ Chord diagrams show finger numbers + finger placement video</td>
+  <td class="y">Yes</td>
+  <td class="p">Light</td>
+  <td>iOS · Android</td>
+  <td>~US$120 / yr</td>
+  <td>Adult beginner — pop / rock focus</td>
+</tr>
+
+<tr>
+  <th>Gibson App<small>Gibson Brands Inc.</small></th>
+  <td>Gtr (electric / acoustic), Bass</td>
+  <td class="y">P·T·<span class="p">d</span>·<span class="y">e</span><br><small>"Audio Augmented Reality" — listens via mic, highlights wrong fret / missed note / out-of-time. 2025 added AI-driven "Personalised Feedback" reports.</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="y">Yes</td>
+  <td>Lessons + curated songs; no upload</td>
+  <td>Video + TAB + chord diagrams</td>
+  <td class="y">✓ Chord diagrams + finger positions on TAB; video shows hand</td>
+  <td class="y">Yes</td>
+  <td class="y">2025 Wrapped + AI-driven progress reports</td>
+  <td>iOS · Android</td>
+  <td>~US$13 / mo or US$120 / yr</td>
+  <td>Adult learner; Gibson brand audience</td>
+</tr>
+
+<tr>
+  <th>Fret Zealot<small>Fret Zealot LLC</small></th>
+  <td>Gtr (acoustic / electric)</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="p">e</span><br><small>LED-on-fretboard visual guidance; mic optional for feedback</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="y">LED stays lit until correct fret is pressed (light-guided wait)</td>
+  <td class="n">No</td>
+  <td class="p">LED hardware + microphone</td>
+  <td class="y">Yes</td>
+  <td>Built-in + user upload; massive third-party integrations (Songsterr, Yousician, JamPlay)</td>
+  <td>LED fretboard + chord diagrams in app</td>
+  <td class="y">✓ Colorised LED finger positions on the fretboard — strongest physical fingering aid in market</td>
+  <td class="y">Yes</td>
+  <td class="p">Light</td>
+  <td>iOS · Android — requires LED strip hardware</td>
+  <td>Hardware ~US$170 + app subscription</td>
+  <td>Hardware-buying serious beginner</td>
+</tr>
+
+<tr>
+  <th>Justin Guitar<small>Justin Sandercoe</small></th>
+  <td>Gtr (acoustic / electric)</td>
+  <td class="n">No automated real-time feedback — video curriculum + occasional in-app exercises</td>
+  <td class="n">No</td>
+  <td class="y">Yes (in app player)</td>
+  <td class="n">No</td>
+  <td class="n">No (just a community)</td>
+  <td class="n">N/A for core curriculum</td>
+  <td class="y">Yes</td>
+  <td>Curated video curriculum + worksheet PDFs</td>
+  <td>Video + chord diagrams</td>
+  <td class="y">✓ Video shows hands clearly; chord diagrams universal</td>
+  <td class="y">Yes</td>
+  <td class="p">Progress tracking in app</td>
+  <td>iOS · Android · Web</td>
+  <td>Free curriculum + paid app</td>
+  <td>Mainstream "free YouTube → app" learner</td>
+</tr>
+
+<tr>
+  <th>Songsterr<small>Tinkershop Ltd.</small></th>
+  <td>Gtr, Bass, Drm (interactive TAB only)</td>
+  <td class="n">No listening — it's an <em>interactive TAB player</em>, not an assessor</td>
+  <td class="n">No</td>
+  <td class="y">Yes (loop, slow-down)</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="n">N/A</td>
+  <td class="y">Yes (multi-track)</td>
+  <td>~1,000,000+ user-contributed TABs</td>
+  <td>Interactive TAB + chord diagrams</td>
+  <td class="p">◐ TAB fingering depends on uploader</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td>Web · iOS · Android</td>
+  <td>~US$10 / mo</td>
+  <td>Intermediate / advanced guitarist learning specific songs</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">C · Violin / Strings</th></tr>
+
+<tr>
+  <th>Trala<small>Trala — acquired by Learnfield (Skoove's parent), 2024</small></th>
+  <td>Vln (also viola via siblings)</td>
+  <td class="y"><strong>P (intonation)</strong>·T·<span class="n">d</span>·<span class="p">e</span><br><small>Signal-processing detects pitch in cents → intonation feedback per note. Rhythm also judged.</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes (per-segment practice)</td>
+  <td class="p">Some lesson exercises gate on correct intonation</td>
+  <td class="p">Live 1-on-1 coaching is a paid add-on (real teacher, not automated)</td>
+  <td class="y">Microphone (acoustic violin)</td>
+  <td class="n">No (violin is largely monophonic)</td>
+  <td>Curated curriculum + repertoire</td>
+  <td>Staff + cents-level pitch graph</td>
+  <td class="p">◐ Bowing direction marks on staff; finger position shown in video; no real-time bowing assessment</td>
+  <td class="y">Yes</td>
+  <td class="y">Per-piece accuracy &amp; progress history</td>
+  <td>iOS · Android</td>
+  <td>~US$15 / mo</td>
+  <td>Adult amateur violinist</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">D · Voice / Singing</th></tr>
+
+<tr>
+  <th>Simply Sing<small>Simply / JoyTunes</small></th>
+  <td>Voc</td>
+  <td class="y"><strong>P (cents)</strong>·T·<span class="n">d</span>·<span class="n">e</span><br><small>Real-time pitch + timing scoring; <em>auto-transposes</em> any song to comfortable key for your voice (range-quiz on first launch)</small></td>
+  <td class="y">Per-user transposition is effectively per-user difficulty</td>
+  <td class="p">Phrase-level replay</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Device microphone</td>
+  <td class="n">Monophonic (lead voice)</td>
+  <td>Curated song catalogue</td>
+  <td>Piano-roll-style pitch trace + lyrics</td>
+  <td class="na">N/A (voice has no "fingering")</td>
+  <td class="y">Yes</td>
+  <td class="p">Songs completed, streak</td>
+  <td>iOS · Android</td>
+  <td>Subscription</td>
+  <td>Adult beginner singer</td>
+</tr>
+
+<tr>
+  <th>Yousician (Voice)<small>Yousician Ltd.</small></th>
+  <td>Voc</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="p">e</span><br><small>Real-time pitch &amp; rhythm feedback via mic; gamified</small></td>
+  <td class="p">Limited</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="n">Monophonic</td>
+  <td>Built-in catalogue</td>
+  <td>Piano-roll pitch trace + lyrics</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes</td>
+  <td class="p">Per-exercise stars</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>~US$20 / mo (cross-instrument)</td>
+  <td>Gamified-practice consumer</td>
+</tr>
+
+<tr>
+  <th>Smule<small>Smule Inc.</small></th>
+  <td>Voc — karaoke social</td>
+  <td class="p">P·<span class="n">t</span>·<span class="n">d</span>·<span class="n">e</span><br><small>Real-time pitch guide visualisation; AI voice effects; not a graded assessment per se</small></td>
+  <td class="n">No</td>
+  <td class="p">Phrase replay</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="n">Monophonic per part; social duets/groups</td>
+  <td>Massive karaoke catalogue with synchronized lyrics</td>
+  <td>Lyrics + pitch guide line</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes</td>
+  <td class="p">Social engagement, not learning</td>
+  <td>iOS · Android</td>
+  <td>Freemium → VIP</td>
+  <td>Social karaoke (entertainment ≫ training)</td>
+</tr>
+
+<tr>
+  <th>Vanido<small>Vanido Inc.</small></th>
+  <td>Voc</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Daily personalised vocal warm-ups; real-time pitch tracking with visual feedback</small></td>
+  <td class="p">Adaptive to vocal range</td>
+  <td class="p">Exercise replay</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="n">Monophonic</td>
+  <td>Vocal exercises (not full songs primarily)</td>
+  <td>Piano-roll pitch trace + range bar</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes</td>
+  <td class="p">Streak / goals</td>
+  <td>iOS · Android</td>
+  <td>Freemium</td>
+  <td>Daily vocal warm-up routine</td>
+</tr>
+
+<tr>
+  <th>Sing Sharp<small>Reverbox</small></th>
+  <td>Voc</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="p">e</span><br><small>Comprehensive: vocal range scanning, ear-training, harmonisation, vibrato exercises</small></td>
+  <td class="p">Adaptive to vocal range</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="n">Monophonic (some harmony exercises)</td>
+  <td>Vocal exercise library</td>
+  <td>Pitch graph + interval visualisation</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes</td>
+  <td class="p">Practice analytics</td>
+  <td>iOS · Android</td>
+  <td>Freemium</td>
+  <td>Structured daily-practice singer</td>
+</tr>
+
+<tr>
+  <th>Erol Singer's Studio<small>Erol Studios</small></th>
+  <td>Voc</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="y">e</span><br><small>72 voice lessons; detailed visual feedback showing exact sharp/flat deviation on scale exercises</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone</td>
+  <td class="n">Monophonic</td>
+  <td>Structured 72-lesson curriculum + ear-training</td>
+  <td>Detailed pitch graph w/ cents deviation</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes</td>
+  <td class="p">Lesson completion</td>
+  <td>iOS · macOS · Windows</td>
+  <td>One-time + in-app</td>
+  <td>Serious technique-focused singer</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">E · Drums / Percussion / Pads</th></tr>
+
+<tr>
+  <th>Melodics (Drums / Pads / Keys)<small>Melodics Ltd., New Zealand</small></th>
+  <td>Drm (acoustic + e-kit), Pads, Keys</td>
+  <td class="y">P·T·<span class="p">d</span>·<span class="n">e</span><br><small>Per-hit "early / late / missed / perfect"; <strong>"the only app that syncs to both acoustic and e-kits"</strong> — MIDI for e-kits, audio detection for acoustic drums &amp; practice pads</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes — auto-loops chunks the engine detects you're struggling on</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">MIDI (e-kit / pad) + audio (acoustic / practice pad)</td>
+  <td class="y">Yes (multi-limb coordination)</td>
+  <td>1,200+ lessons + 170+ courses; song catalogue (Premium)</td>
+  <td>Falling notes + drum-piece colour coding</td>
+  <td class="y">✓ L/R sticking notation on each note</td>
+  <td class="y">Yes</td>
+  <td class="p">Streaks &amp; scores</td>
+  <td>Win/Mac desktop · iOS</td>
+  <td>~US$15 / mo</td>
+  <td>Bedroom producer, finger-drummer, modern drummer</td>
+</tr>
+
+<tr>
+  <th>Drumeo<small>Musora Media, Canada</small></th>
+  <td>Drm</td>
+  <td class="n">No real-time feedback — video curriculum + async teacher feedback on uploaded videos</td>
+  <td class="n">No</td>
+  <td class="y">Yes (player)</td>
+  <td class="n">No</td>
+  <td class="y">Yes — real human teachers review uploaded videos</td>
+  <td class="n">N/A for real-time</td>
+  <td class="y">Yes</td>
+  <td>Pro-recorded video lessons + sheet music</td>
+  <td>Video + drum chart</td>
+  <td class="y">✓ Live teacher demonstrates sticking; charts have L/R</td>
+  <td class="y">Yes</td>
+  <td class="n">No automated</td>
+  <td>Web · iOS · Android</td>
+  <td>~US$30 / mo</td>
+  <td>Adult drummer who wants human teacher feedback</td>
+</tr>
+
+<tr>
+  <th>Yousician Drums<small>(Yousician Ltd.)</small></th>
+  <td>Drm</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Mic-based listening to acoustic / e-kit / practice pad; per-hit accuracy</small></td>
+  <td class="p">Limited</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">Microphone or MIDI</td>
+  <td class="y">Yes</td>
+  <td>Built-in</td>
+  <td>Falling notes</td>
+  <td class="p">◐ Some content notes sticking</td>
+  <td class="y">Yes</td>
+  <td class="p">Per-exercise stars</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>~US$20 / mo (cross-instrument)</td>
+  <td>Gamified consumer drummer</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">F · Wind / Brass / Tuner-led practice</th></tr>
+
+<tr>
+  <th>TonalEnergy Tuner &amp; Metronome<small>Sonosaurus LLC</small></th>
+  <td><strong>Wnd / Brass / Vln / Voc / Gtr</strong> — pitched instruments in general</td>
+  <td class="y">P (cents)·<span class="p">t</span>·<span class="n">d</span>·<span class="y">e</span><br><small>Precise intonation evaluation, Target Tuner, harmonic analysis. Not score-aware; this is the <em>tuning &amp; tone-quality</em> arm.</small></td>
+  <td class="na">N/A (not score-based)</td>
+  <td class="p">Recording playback</td>
+  <td class="n">No</td>
+  <td class="n">No (but used heavily by music teachers)</td>
+  <td class="y">Microphone (recognises C0–C8)</td>
+  <td class="n">Monophonic (tuner)</td>
+  <td>No score input — practice-tool oriented</td>
+  <td>Horizontal-bar tuner + waveform / spectral analyser</td>
+  <td class="na">N/A</td>
+  <td class="y">Yes (metronome)</td>
+  <td class="y">Practice analytics, intonation tendency history</td>
+  <td>iOS · Android · Win/Mac</td>
+  <td>~US$25 one-time</td>
+  <td>Wind / brass / string player (band / orchestra)</td>
+</tr>
+
+<tr class="cat-row"><th colspan="17">G · Piano-only (summarised — see <a href="competitors.en.html">competitors.en.html</a>)</th></tr>
+
+<tr>
+  <th>Piano-only consumer apps<small>Flowkey · Skoove · Simply Piano · Piano Marvel · Synthesia · PianoVision · etc.</small></th>
+  <td>Pno only</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td colspan="2">See <a href="competitors.en.html">piano-only competitive doc</a> for full breakdown of 23 piano-only products.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<h2 id="commercial-profiles">4. Commercial apps — profiles</h2>
+<p class="small">Brief context for each entry. Piano-only products covered in the piano comparison doc are not repeated here.</p>
+
+<div class="grid">
+
+<div class="profile">
+  <h4>SmartMusic / MakeMusic Cloud — the only education-grade multi-instrument incumbent</h4>
+  <p class="meta">Bands, orchestras, choirs, plus piano · USA</p>
+  <p>The single most-deployed commercial system in the school music-education channel. Strong pitch/timing/duration grading per instrument, with mature wind/brass fingering charts (the original niche the company built on). Piano support exists but is comparatively shallow — fingering coverage on a Bach invention is nowhere near as deep as on a clarinet exercise. Genealogically descends from CMU's Piano Tutor.</p>
+</div>
+
+<div class="profile">
+  <h4>Yousician — the cross-instrument consumer brand</h4>
+  <p class="meta">Finland · multi-instrument since the beginning</p>
+  <p>Single subscription covers piano + guitar + bass + ukulele + voice. The mic-based listening tech is the same across instruments. Best-known limitation (across all instruments): no note-duration grading. Best-known strength: harsh timing assessment.</p>
+</div>
+
+<div class="profile">
+  <h4>Tonara — the teacher-first studio platform across 12 instruments</h4>
+  <p class="meta">Israel · Tonara Studio</p>
+  <p>Different design philosophy than everyone else: asynchronous, recording-based. Compare Recording gives A–D scores on Pitch / Rhythm / Tempo / Fluency comparing student audio to teacher reference. Doesn't surface on-score error positions in public documentation. Works for almost any pitched instrument because it just compares audio recordings.</p>
+</div>
+
+<div class="profile">
+  <h4>Tomplay — the cross-instrument interactive sheet music platform</h4>
+  <p class="meta">Switzerland · ~85,000 scores · 35+ instruments</p>
+  <p>Studio-recorded professional backing tracks (not MIDI), Wait Mode via mic, curated official fingerings + bowings per edition. The closest UI cousin to Soundslice but with audio listening. Strong for ensemble / classical players; less strong for popular-music self-learners.</p>
+</div>
+
+<div class="profile">
+  <h4>Soundslice — the interactive sheet music engine</h4>
+  <p class="meta">Adrian Holovaty (Django co-creator) · USA</p>
+  <p>Best-in-class score &amp; TAB rendering, loop, slow-down. Doesn't listen. Mentioned here because it defines the upper bound for <em>display</em> across instruments — fingering, bowing, drum sticking, guitar TAB, lyrics are all renderable from MusicXML data.</p>
+</div>
+
+<div class="profile">
+  <h4>Rocksmith+ — the closest "game-style" listening app outside piano</h4>
+  <p class="meta">Ubisoft · electric / acoustic guitar + bass</p>
+  <p>The benchmark for real-time guitar feedback. Uses a 1/4" guitar cable into the device (not just a mic), which gives much cleaner pitch + chord detection than mic-based competitors. Dynamic Difficulty Adjustment per song. The "Riff Repeater" is essentially a section-loop + tempo trainer. No teacher mode.</p>
+</div>
+
+<div class="profile">
+  <h4>Fender Play — guitar's incumbent traditional video-lesson platform</h4>
+  <p class="meta">Fender Musical Instruments Corp.</p>
+  <p>For years was a pure video-lesson product. As of 2024–25 added a Beta "Feedback Mode" that records you and scores pitch + rhythm with mistake markers. Closest analogue to Pianote on the piano side.</p>
+</div>
+
+<div class="profile">
+  <h4>Simply Guitar (Simply / JoyTunes) — the guitar cousin of Simply Piano</h4>
+  <p class="meta">Israel</p>
+  <p>Mic-based real-time feedback. Per third-party reviews the feedback is "almost totally binary" — either correct chord or not, no quality scale on timing. Same shortcoming as Simply Piano in its early years.</p>
+</div>
+
+<div class="profile">
+  <h4>Gibson App — newest entrant with "Audio Augmented Reality"</h4>
+  <p class="meta">Gibson Brands Inc.</p>
+  <p>2024-launched flagship app for the Gibson brand. Compares mic audio to target lesson notes; highlights wrong fret / missed note / out-of-time. 2025 launched AI-driven "Personalised Feedback" with longer-form progress reports. The most ambitious commercial guitar-feedback feature set as of mid-2026.</p>
+</div>
+
+<div class="profile">
+  <h4>Fret Zealot — the hardware-led approach (LED fretboard)</h4>
+  <p class="meta">Fret Zealot LLC</p>
+  <p>LED strip mounted on the guitar fretboard, driven by app. Lights up the next finger position. Integrates with Songsterr / Yousician / JamPlay catalogues. Closest analogue to lighted-key keyboards in the piano world. Hardware cost (~US$170) is the barrier.</p>
+</div>
+
+<div class="profile">
+  <h4>Justin Guitar — the "free YouTube → premium app" model</h4>
+  <p class="meta">Justin Sandercoe</p>
+  <p>Massive free YouTube curriculum + a paid companion app. No real-time AI feedback — relies on Justin's clear video pedagogy. Massively respected by guitar teachers.</p>
+</div>
+
+<div class="profile">
+  <h4>Songsterr — interactive TAB player</h4>
+  <p class="meta">Tinkershop Ltd.</p>
+  <p>The Soundslice-equivalent for guitar TAB. ~1M+ user-submitted TABs. Loop, slow-down, multi-track. Does not listen. Acquired by the Ultimate Guitar parent in 2024.</p>
+</div>
+
+<div class="profile">
+  <h4>Trala — the leading violin AI-feedback app</h4>
+  <p class="meta">Trala (acquired by Learnfield, Skoove's parent, 2024)</p>
+  <p>Signal-processing detects pitch in cents and judges intonation per note — much more demanding than discrete-pitch piano grading. Optionally pairs with paid 1-on-1 live human coaching for bowing technique (which automated audio can't grade well). The acquisition by Learnfield (parent of Skoove) hints at a future "string + keys multi-instrument" portfolio.</p>
+</div>
+
+<div class="profile">
+  <h4>Simply Sing — Simply / JoyTunes's voice product</h4>
+  <p class="meta">Israel</p>
+  <p>The standout design choice: auto-transposes every song to a comfortable key for your voice (after a launch range test). Real-time pitch + timing scoring. Per the broader voice-app market, range-adaptive transposition is a more powerful "difficulty" lever than levelled arrangements.</p>
+</div>
+
+<div class="profile">
+  <h4>Yousician Voice / Smule / Vanido / Sing Sharp / Erol Singer's Studio</h4>
+  <p class="meta">Various</p>
+  <p>The voice-app market has fragmented into: <em>warm-up &amp; exercise apps</em> (Vanido, Sing Sharp), <em>technique &amp; theory apps</em> (Erol Singer's Studio, Yousician Voice), and <em>social karaoke</em> (Smule). All do real-time pitch tracking; differences are mainly in pedagogy. None do fingering (N/A for voice), but several do <em>breath / vibrato</em> visualisation — a parallel to fingering for voice.</p>
+</div>
+
+<div class="profile">
+  <h4>Melodics (Drums + Pads + Keys) — only app that grades both e-kit MIDI <em>and</em> acoustic drums</h4>
+  <p class="meta">New Zealand</p>
+  <p>Per-hit "early / late / missed / perfect" labels. Auto-loops chunks where the engine detects struggle. Producer-leaning curriculum. The drum module is the strongest example of strict <em>timing</em> feedback in any commercial app — even SmartMusic doesn't go this granular.</p>
+</div>
+
+<div class="profile">
+  <h4>Drumeo — Pianote's drum sibling</h4>
+  <p class="meta">Musora Media (also Pianote, Guitareo, Singeo)</p>
+  <p>Video-lesson platform with async teacher feedback on submitted videos. No real-time AI. Closest analogue to Pianote in the piano world.</p>
+</div>
+
+<div class="profile">
+  <h4>TonalEnergy Tuner &amp; Metronome — the universal tuner-led practice tool</h4>
+  <p class="meta">Sonosaurus LLC</p>
+  <p>Not a tutoring app, but the de-facto professional practice tool for wind / brass / string / voice — recognises C0–C8 with cents-level intonation, plus metronome, tone analysis, recording. Includes a "practice analytics" feature that's deeper than most tutoring apps. Many band/orchestra teachers ask their students to use it as a daily intonation log.</p>
+</div>
+
+</div>
+
+<h2 id="academic-table">5. Academic systems &amp; research — comparison table</h2>
+<p class="small">Selected work across instruments. Reuses entries from the piano doc only where they originate the cross-instrument technique; non-piano entries are net-new in this document.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+  <th>System / paper</th>
+  <th>Instruments</th>
+  <th>Year · venue</th>
+  <th>Core technique</th>
+  <th>Feedback (P·T·D·E)</th>
+  <th>Real-time</th>
+  <th>Polyphony / coord.</th>
+  <th>Input</th>
+  <th>User study</th>
+  <th>Open source / dataset</th>
+  <th>Relevance to Piano Coach</th>
+</tr></thead>
+<tbody>
+
+<tr class="cat-row"><th colspan="11">A · Cross-instrument score following (the canonical algorithms)</th></tr>
+
+<tr>
+  <th>Music Plus One / Informatics Philharmonic<small>C. Raphael, Indiana</small></th>
+  <td>Vln · Wnd · Pno (any soloist with prerecorded orch.)</td>
+  <td>2001 ICMC → ongoing<span class="pill acad">classic</span></td>
+  <td>HMM score-following + tempo belief network + phase-vocoder accomp.</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="n">E</span> — listens for sync, not for grading</td>
+  <td class="y">Yes — concert-grade</td>
+  <td class="y">Yes</td>
+  <td>Microphone</td>
+  <td class="y">Concert performances</td>
+  <td class="p">Demo videos</td>
+  <td>Canonical statistical formulation underpinning every later score-follower.</td>
+</tr>
+
+<tr>
+  <th>Antescofo<small>A. Cont, IRCAM / INRIA</small></th>
+  <td>Any (chamber + electronic music)</td>
+  <td>NIME 2008; IEEE TPAMI 2010<span class="pill q1">Q1</span></td>
+  <td>Anticipatory polyphonic score-follower + synchronous DSL</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="n">E</span> — for live electronics sync</td>
+  <td class="y">Concert-grade</td>
+  <td class="y">Polyphonic</td>
+  <td>Microphone</td>
+  <td class="y">Used by NY Phil, Berlin Phil, etc.</td>
+  <td class="y">IRCAM Forum</td>
+  <td>Other half of the score-following canon.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">B · Violin / strings — intonation &amp; transcription</th></tr>
+
+<tr>
+  <th>Plectrus<small>López-Calatayud &amp; Tejada (2024)</small></th>
+  <td>Vln · Vla</td>
+  <td>2024 Int. J. of Music Education (SAGE)</td>
+  <td>Real-time intonation assessment software for beginner string players</td>
+  <td class="y">P (intonation) — focus</td>
+  <td class="y">Yes — real-time</td>
+  <td class="n">Monophonic</td>
+  <td>Microphone</td>
+  <td class="y">Self-regulation study with young learners</td>
+  <td class="n">No public release</td>
+  <td>Closest published parallel to PC's design goals, on a different instrument.</td>
+</tr>
+
+<tr>
+  <th>High-Resolution Violin Transcription with Weak Labels<small>Tamer et al., ISMIR 2023</small></th>
+  <td>Vln</td>
+  <td>ISMIR 2023</td>
+  <td>AMT system with fine-grained pitch (5.8 ms × 10-cent) — handles vibrato, glissando, intonation choice</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">E</span> — transcription</td>
+  <td class="n">No (offline)</td>
+  <td class="n">Mono</td>
+  <td>Audio</td>
+  <td class="y">Quantitative</td>
+  <td class="y">MIDI-aligned dataset released</td>
+  <td>Demonstrates the precision required to grade string intonation seriously.</td>
+</tr>
+
+<tr>
+  <th>AI-Driven Violin Performance Evaluation<small>2025 conf. paper, CNN + LSTM</small></th>
+  <td>Vln</td>
+  <td>GenAI &amp; Digital Media 2025</td>
+  <td>CNN for intonation features + LSTM for rhythm + DTW for tempo deviation</td>
+  <td class="y">P·T·D·<span class="p">e</span> — multi-dim score</td>
+  <td class="p">Demonstrated post-hoc</td>
+  <td class="n">Mono</td>
+  <td>Audio</td>
+  <td class="y">Reported precision improvements</td>
+  <td class="n">No</td>
+  <td>Shows the modern deep-learning recipe applied to a non-piano instrument.</td>
+</tr>
+
+<tr>
+  <th>Automatic Assessment of Tone Quality in Violin Music Performance<small>Romani Picas et al., Frontiers</small></th>
+  <td>Vln</td>
+  <td>Frontiers in Psychology<span class="pill q1">Q1</span></td>
+  <td>Tone-quality assessment via spectral features</td>
+  <td class="p"><span class="p">P</span>·<span class="n">T·D</span>·<span class="n">E</span> — tone quality, beyond pitch</td>
+  <td class="n">No (offline)</td>
+  <td class="n">Mono</td>
+  <td>Audio</td>
+  <td class="y">Expert vs algorithmic rating comparison</td>
+  <td class="p">Some code</td>
+  <td>Shows that "quality" features (beyond pitch+timing) can be automated.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">C · Singing voice — assessment, mistake detection, datasets</th></tr>
+
+<tr>
+  <th>30+ Years of Automatic Singing Assessment &amp; SIP — survey<small>2026</small></th>
+  <td>Voc</td>
+  <td>arXiv 2601.12153 (2026 survey)</td>
+  <td>Reviews three decades of automatic singing assessment, pitch tracking, and computational metrics for vocal pedagogy</td>
+  <td class="y">P·T·D·E — surveys all</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">No (survey)</td>
+  <td class="n">No</td>
+  <td>One-stop entry point to the entire singing-feedback literature.</td>
+</tr>
+
+<tr>
+  <th>M3 dataset + Automatic Mistake Detection<small>2026 (arXiv 2602.06917)</small></th>
+  <td>Voc</td>
+  <td>arXiv 2602.06917</td>
+  <td>Teacher-learner synchronised singing dataset + CNN/CRNN/TCN mistake detection (pitch / amplitude / pronunciation / rhythm)</td>
+  <td class="y">P·T·<span class="p">d</span>·<span class="p">e</span></td>
+  <td class="p">Framework targets real-time</td>
+  <td class="n">Mono</td>
+  <td>Audio</td>
+  <td class="y">Teacher-annotated</td>
+  <td class="y">Dataset released</td>
+  <td>The closest singing analogue to PC's pitch+onset+duration grading.</td>
+</tr>
+
+<tr>
+  <th>Paralinguistic singing attribute recognition<small>2022</small></th>
+  <td>Voc — classical tenor solo</td>
+  <td>Journal on Audio, Speech &amp; Music Processing (Springer)</td>
+  <td>SVM-based recognition of vocal pedagogical attributes (vibrato, breath etc.)</td>
+  <td class="p"><span class="p">P</span>·<span class="n">T·D</span>·<span class="y">E</span> — qualitative labels</td>
+  <td class="n">No</td>
+  <td class="n">Mono</td>
+  <td>Audio</td>
+  <td class="y">Pedagogical evaluation</td>
+  <td class="p">VocalSet dataset</td>
+  <td>Shows that "tone / technique" labels can be learned automatically for voice — the parallel of PC's "musicality" extension.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">D · Drum / percussion — transcription &amp; feedback</th></tr>
+
+<tr>
+  <th>A Review of Automatic Drum Transcription<small>Wu, Dittmar, Davies, Yang, Vogl, Lerch et al.</small></th>
+  <td>Drm</td>
+  <td>IEEE/ACM TASLP 2018<span class="pill q1">Q1</span></td>
+  <td>Survey of ADT approaches; canonical for the field</td>
+  <td class="y">P·T·<span class="p">d</span>·E — surveys</td>
+  <td>—</td>
+  <td class="y">Polyphonic (multi-drum)</td>
+  <td>Audio</td>
+  <td class="n">No (survey)</td>
+  <td class="n">No</td>
+  <td>Canonical reference; ADT is the drum analogue of audio-to-score alignment.</td>
+</tr>
+
+<tr>
+  <th>Joint Drum Transcription and Metrical Analysis<small>2023</small></th>
+  <td>Drm</td>
+  <td>IEEE/ACM TASLP 2023<span class="pill q1">Q1</span></td>
+  <td>Periodicity-aware multi-task learning for drum onset + beat/downbeat detection</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">E</span></td>
+  <td class="p">Modern real-time-capable</td>
+  <td class="y">Polyphonic</td>
+  <td>Audio</td>
+  <td class="y">Public benchmarks</td>
+  <td class="p">Reproduction available</td>
+  <td>Modern state-of-the-art for drum transcription.</td>
+</tr>
+
+<tr>
+  <th>AR drum-kit feedback case study<small>2011 IEEE</small></th>
+  <td>Drm</td>
+  <td>IEEE conference</td>
+  <td>AR drum kit with visual guidance + feedback</td>
+  <td class="p">P·T·<span class="n">d</span>·<span class="p">e</span></td>
+  <td class="y">Real-time visual cues</td>
+  <td class="y">Polyphonic</td>
+  <td>AR + sensors</td>
+  <td class="y">Pilot</td>
+  <td class="n">No</td>
+  <td>Early "augmented instrument" pattern, parallel to MirrorFugue for piano.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">E · Guitar — chord recognition &amp; tablature</th></tr>
+
+<tr>
+  <th>Automatic Chord Estimation from Audio — review<small>Vicar 2014</small></th>
+  <td>Gtr (and any harmonic instrument)</td>
+  <td>Review, 2014</td>
+  <td>Chromagram-based ACE; HMM &amp; ML decoding</td>
+  <td class="y">P·<span class="p">t</span>·<span class="n">d</span>·E — surveys</td>
+  <td>—</td>
+  <td class="y">Polyphonic (chord)</td>
+  <td>Audio</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td>Foundational reference for guitar / chord-instrument feedback.</td>
+</tr>
+
+<tr>
+  <th>Deep CNN for music audio → chord tablature<small>2017</small></th>
+  <td>Gtr</td>
+  <td>Conf. (TabInception et al.)</td>
+  <td>CNN that models guitar physical constraints to produce TAB</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">E</span></td>
+  <td class="n">No (offline transcription)</td>
+  <td class="y">Polyphonic</td>
+  <td>Audio</td>
+  <td class="y">Quantitative</td>
+  <td class="p">Reproductions exist</td>
+  <td>Shows that fingering inference (TAB) can be learned from audio — relevant to PC's future fingering-suggestion feature.</td>
+</tr>
+
+<tr>
+  <th>Guitar tablature score follower<small>2010s</small></th>
+  <td>Gtr</td>
+  <td>Conf.</td>
+  <td>Score-following adapted to TAB representation</td>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">e</span></td>
+  <td class="y">Real-time</td>
+  <td class="y">Polyphonic</td>
+  <td>Audio</td>
+  <td class="y">Demonstrated</td>
+  <td class="n">No</td>
+  <td>Equivalent of MPO/Antescofo for guitar.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">F · Cross-instrument MPA &amp; assessment</th></tr>
+
+<tr>
+  <th>Lerch, Arthur, Pati, Gururani — MPA review<small>Georgia Tech</small></th>
+  <td>All instruments</td>
+  <td>TISMIR 2020 (canonical survey)</td>
+  <td>Interdisciplinary review of music performance analysis</td>
+  <td class="y">P·T·D·E — all dimensions</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">No (review)</td>
+  <td class="n">No</td>
+  <td>The canonical MPA citation across all instruments.</td>
+</tr>
+
+<tr>
+  <th>Georgia Tech FBA objective-descriptors series<small>Vidwans 2017 / Gururani 2018 / Pati 2018</small></th>
+  <td>Wnd / Brass — Florida Band Auditions dataset</td>
+  <td>AES 2017 / Applied Sci 2018 / DLfM 2018</td>
+  <td>Score-dependent vs score-independent feature framework; DNN beats baselines</td>
+  <td class="y">P·T·D·E — note acc / rhythm / tone / musicality</td>
+  <td>—</td>
+  <td>—</td>
+  <td>Audio (FBA)</td>
+  <td class="y">FBA cross-validation</td>
+  <td class="p">Lerch lab code; FBA access-controlled</td>
+  <td>Multi-instrument grounding for "musicality"-level feedback beyond pitch+onset.</td>
+</tr>
+
+<tr>
+  <th>Kim, Ramoneda, Miron, Serra — piano performance assessment overview<small>2022</small></th>
+  <td>Pno</td>
+  <td>CSEDU 2022</td>
+  <td>Overview of automatic piano performance assessment in music ed context</td>
+  <td class="y">P·T·D·E — surveys</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td>The piano-specific review companion to Lerch et al.</td>
+</tr>
+
+<tr class="cat-row"><th colspan="11">G · HCI for instrument learning (multi-instrument / piano)</th></tr>
+
+<tr>
+  <th>MirrorFugue / Andante / ReTouche / Skill-Adaptive Ghost / Following Master's Hands<small>Xiao &amp; others</small></th>
+  <td>Pno (mainly)</td>
+  <td>TEI 2011 → CHI 2026<span class="pill q1">CHI</span></td>
+  <td>Projected / MR / VR hand-and-gesture visualisation</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — visualisation, not grading</td>
+  <td class="p">Yes for some</td>
+  <td class="y">Polyphonic (piano)</td>
+  <td>Disklavier / Quest VR</td>
+  <td class="y">Multiple user studies</td>
+  <td class="p">Research prototypes</td>
+  <td>The HCI canon for piano fingering / gesture display. See <code>competitors.en.html</code> for full breakdown.</td>
+</tr>
+
+<tr>
+  <th>Frontiers VR mini-review on AR/VR piano tutoring feedback<small>2023</small></th>
+  <td>Pno</td>
+  <td>Frontiers in Virtual Reality 2023<span class="pill q1">Q1</span></td>
+  <td>Review of feedback modalities (MIDI / visual / audio / tactile) across 30+ AR/VR piano systems</td>
+  <td class="y">P·T·D·E — surveys all</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td>Entry point to AR/VR piano-tutor literature.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<h2 id="academic-profiles">6. Academic systems &amp; research — profiles</h2>
+
+<div class="grid">
+
+<div class="profile">
+  <h4>Music Plus One / Antescofo — the multi-instrument score-following canon</h4>
+  <p class="meta">Raphael (Indiana) + Cont (IRCAM) · 2001–present</p>
+  <p>Both work for any pitched instrument; both formulate score-following as real-time HMM-style audio-to-score alignment. The choice of microphone-based input (vs MIDI) makes them naturally cross-instrument. Modern piano-feedback systems are direct algorithmic descendants.</p>
+</div>
+
+<div class="profile">
+  <h4>Plectrus (López-Calatayud &amp; Tejada, 2024)</h4>
+  <p class="meta">Universitat de València · <em>International Journal of Music Education</em> (SAGE)</p>
+  <p>The closest research-grade parallel to Piano Coach's design goals, but for violin/viola. Real-time intonation assessment software studied with young learners specifically through the lens of self-regulation — i.e. the same teacher-replacement question Piano Coach is interrogating. A useful citation for any positioning paper.</p>
+</div>
+
+<div class="profile">
+  <h4>High-Resolution Violin Transcription (Tamer et al., ISMIR 2023)</h4>
+  <p class="meta">ISMIR 2023</p>
+  <p>Pitch resolution of 5.8 ms × 10 cents — much finer than what piano polyphonic transcription needs. Demonstrates that the violin/string-feedback problem requires markedly more precise pitch tracking than piano, because string intonation is continuous rather than discrete-pitched. The released dataset includes pitch bends representing vibrato &amp; intonation choice.</p>
+</div>
+
+<div class="profile">
+  <h4>AI-Driven Violin Performance Evaluation (2025)</h4>
+  <p class="meta">CNN + LSTM + DTW · 2025</p>
+  <p>End-to-end deep-learning recipe for violin: CNN for intonation features, LSTM for rhythm, DTW for tempo deviations. Reports a 16.4% reduction in error rate. Closest published analogue to what a "Piano Coach for violin" might look like.</p>
+</div>
+
+<div class="profile">
+  <h4>Automatic Assessment of Tone Quality in Violin (Frontiers)</h4>
+  <p class="meta">Romani Picas et al. · <em>Frontiers in Psychology</em> [Q1]</p>
+  <p>Spectral-feature-based tone-quality grading. Goes well beyond pitch+timing into the "how musical was it" layer — analogous to PercePiano's mission for piano but on a single dimension.</p>
+</div>
+
+<div class="profile">
+  <h4>30+ Years of Automatic Singing Assessment (2026 survey)</h4>
+  <p class="meta">arXiv 2601.12153</p>
+  <p>The freshest comprehensive survey of automatic singing assessment. Covers pitch tracking, spectral analysis, comparison against reference targets, and the transition to deep neural networks in the last decade. The voice-equivalent of the Lerch MPA review.</p>
+</div>
+
+<div class="profile">
+  <h4>M3 dataset &amp; mistake detection (arXiv 2602.06917, 2026)</h4>
+  <p class="meta">Teacher-learner paired singing dataset</p>
+  <p>Synchronised teacher-learner singing recordings, teacher-annotated for pitch / amplitude / pronunciation / rhythm errors. CNN / CRNN / TCN architectures benchmarked. The closest cross-instrument analogue to Piano Coach's pitch+onset+duration grading.</p>
+</div>
+
+<div class="profile">
+  <h4>Paralinguistic singing attribute recognition (2022)</h4>
+  <p class="meta">Springer · <em>Journal on Audio, Speech and Music Processing</em></p>
+  <p>Recognises vocal-pedagogy attributes (vibrato, breath, belt, breathy, fry) from audio with supervised ML. VocalSet dataset publicly available. Useful as the voice-domain template for "automate the qualitative labels teachers use" — same goal as Jiang et al. (ISMIR 2023) for piano.</p>
+</div>
+
+<div class="profile">
+  <h4>Wu et al. — Automatic Drum Transcription review (IEEE/ACM TASLP 2018) [Q1]</h4>
+  <p class="meta">Lerch lab + collaborators</p>
+  <p>Canonical drum-transcription survey. ADT is the drum-domain analogue of audio-to-score alignment. If Piano Coach ever expands to drums, this is the first stop.</p>
+</div>
+
+<div class="profile">
+  <h4>Joint Drum Transcription and Metrical Analysis (IEEE/ACM TASLP 2023) [Q1]</h4>
+  <p class="meta">2023</p>
+  <p>Periodicity-aware multi-task learning for drum onsets + beat/downbeat. State-of-the-art drum transcription in 2023.</p>
+</div>
+
+<div class="profile">
+  <h4>Automatic Chord Estimation from Audio (review, Vicar 2014)</h4>
+  <p class="meta">Foundational review</p>
+  <p>Reviews the chromagram-based ACE pipeline. For guitar (and any chord instrument), chord estimation is the practical analogue of polyphonic transcription — what most guitar-feedback apps actually do.</p>
+</div>
+
+<div class="profile">
+  <h4>Lerch, Arthur, Pati, Gururani — MPA review (TISMIR 2020)</h4>
+  <p class="meta">Georgia Tech</p>
+  <p>The single canonical citation that connects all the instrument-specific assessment literature. Already cited in the piano doc — repeated here because in a cross-instrument context it's even more clearly the central reference.</p>
+</div>
+
+<div class="profile">
+  <h4>Georgia Tech objective-descriptor series (Vidwans / Gururani / Pati / Lerch)</h4>
+  <p class="meta">FBA (Florida Band Auditions) dataset</p>
+  <p>The framework is multi-instrument by construction (FBA contains saxophone, clarinet, flute, trumpet, etc.). Demonstrates that the "score-dependent vs score-independent" feature framework generalises across instruments. The Vidwans 2017 → Gururani 2018 → Pati 2018 progression also shows handcrafted-features → deep-learning evolution.</p>
+</div>
+
+<div class="profile">
+  <h4>MirrorFugue / Andante / ADEPT / Following Master's Hands / ReTouche / Skill-Adaptive Ghost</h4>
+  <p class="meta">HCI piano-learning lineage · 2011 → 2026</p>
+  <p>All piano-focused; see <code>competitors.en.html</code> for full breakdown. Mentioned here to keep cross-instrument context: there is <em>no</em> equivalent body of HCI work for other instruments at comparable depth. Violin / guitar / voice have research-grade signal-processing systems but almost no published projection / MR-based gesture-display systems.</p>
+</div>
+
+</div>
+
+<h2 id="takeaways">7. Takeaways for Piano Coach (multi-instrument lens)</h2>
+<ol>
+  <li><strong>The multi-instrument umbrella platforms (SmartMusic / Tonara / Tomplay / Soundslice / Yousician) are the real "platform" competitors.</strong> All the piano-specific apps (Flowkey, Skoove, Simply Piano…) are point products. Piano Coach's strategic question: is it a piano <em>point product</em> (compete with Flowkey) or a piano-first <em>platform</em> with multi-instrument roadmap (compete with SmartMusic)?</li>
+  <li><strong>Cents-level intonation grading (Trala, Erol Singer's Studio) is more demanding than discrete-pitch matching.</strong> Piano Coach's MIDI/audio pipeline is at the easier end of the difficulty spectrum. This is a strength: PC can ship a working product with lower signal-processing complexity than a violin/voice equivalent.</li>
+  <li><strong>Melodics's "early / late / missed / perfect" per-hit feedback is the strictest commercial timing benchmark in any instrument.</strong> Piano Coach's onset tolerance window (±25% of beat duration default) is much more lenient. Worth knowing what strict looks like.</li>
+  <li><strong>Hardware-led products (Fret Zealot LED, lighted-key keyboards, Disklavier) exist on every instrument.</strong> Software-only is the harder pitch but has zero hardware moat. PC has implicitly chosen the software lane.</li>
+  <li><strong>Async teacher-feedback platforms (Pianote, Drumeo, Tonara) form a parallel market.</strong> They monetise human-teacher time, not algorithmic feedback. PC's "automated real-time grading" is structurally a different value proposition.</li>
+  <li><strong>"Fingering" generalises to instrument-specific technique displays:</strong> piano finger numbers, guitar fretboard finger markers (chord diagrams + TAB fingering), violin bowing direction + position, wind/brass fingering charts (TonalEnergy, SmartMusic), drum sticking (L/R). If PC ever multi-instruments, MusicXML covers most of these natively.</li>
+  <li><strong>The Lerch MPA framework (TISMIR 2020 + Georgia Tech FBA series) explicitly generalises across instruments.</strong> Cite this when arguing why the work transfers.</li>
+</ol>
+
+<h2 id="refs">8. References &amp; sources</h2>
+
+<h3>Commercial — multi-instrument &amp; non-piano specific</h3>
+<ul class="refs">
+  <li>SmartMusic / MakeMusic Cloud (wind/brass focus) — <a href="https://www.makemusic.com/">makemusic.com</a></li>
+  <li>Tonara — <a href="https://www.tonara.com/">tonara.com</a>; <a href="https://www.tonara.com/helpcenter/knowledge-base/whats-a-compare-recording-assignment/">Compare Recording details</a></li>
+  <li>Tomplay (35+ instruments) — <a href="https://tomplay.com/instruments">tomplay.com/instruments</a></li>
+  <li>Soundslice (instrument-agnostic) — <a href="https://www.soundslice.com/features/">soundslice.com/features</a></li>
+  <li>Rocksmith+ — <a href="https://rocksmith.ubisoft.com/">rocksmith.ubisoft.com</a>; comparison: <a href="https://www.guitarchalk.com/fender-play-vs-rocksmith/">Guitar Chalk</a></li>
+  <li>Fender Play — <a href="https://www.fender.com/play">fender.com/play</a>; Feedback Mode: <a href="https://www.guitarworld.com/features/fender-play-vs-yousician">Guitar World 2025</a></li>
+  <li>Simply Guitar — <a href="https://www.hellosimply.com/simply-guitar">hellosimply.com/simply-guitar</a>; review: <a href="https://guitar.com/reviews/accessories/simply-guitar-review/">Guitar.com</a></li>
+  <li>Gibson App — <a href="https://www.gibson.app/">gibson.app</a>; <a href="https://www.guitarworld.com/reviews/...">Guitar World review</a></li>
+  <li>Fret Zealot — <a href="https://www.fretzealot.com/">fretzealot.com</a>; <a href="https://apps.apple.com/us/app/fret-zealot-learn-real-guitar/id1304907297">App Store</a></li>
+  <li>Justin Guitar — <a href="https://www.justinguitar.com/">justinguitar.com</a></li>
+  <li>Songsterr — <a href="https://www.songsterr.com/">songsterr.com</a></li>
+  <li>Trala — <a href="https://www.trala.com/">trala.com</a>; <a href="https://www.educationalappstore.com/app/trala-learn-violin">Educational App Store review</a></li>
+  <li>Simply Sing — <a href="https://play.google.com/store/apps/details?id=com.hellosimply.simplysingdroid">Google Play</a></li>
+  <li>Smule — <a href="https://www.smule.com/">smule.com</a></li>
+  <li>Vanido — <a href="https://www.vanido.app/">vanido.app</a></li>
+  <li>Sing Sharp — <a href="https://www.singsharp.com/">singsharp.com</a></li>
+  <li>Erol Singer's Studio — <a href="https://www.erolstudios.com/singers-studio-voice-and-ear-training/">erolstudios.com</a></li>
+  <li>Melodics Drums — <a href="https://melodics.com/drums">melodics.com/drums</a></li>
+  <li>Drumeo — <a href="https://www.drumeo.com/">drumeo.com</a></li>
+  <li>TonalEnergy Tuner &amp; Metronome — <a href="https://www.tonalenergy.com/">tonalenergy.com</a></li>
+</ul>
+
+<h3>Academic — non-piano specific</h3>
+<ul class="refs">
+  <li>Raphael, C. (2001). Music Plus One. <em>ICMC 2001</em>. <a href="https://music.informatics.indiana.edu/~craphael/music_plus_one/">project page</a></li>
+  <li>Cont, A. (2010). A Coupled Duration-Focused Architecture for Real-Time Music-to-Score Alignment. <em>IEEE TPAMI</em> 32(6):974-987 [Q1]. <a href="https://hal.science/hal-00479737">HAL</a></li>
+  <li>López-Calatayud, F. &amp; Tejada, J. (2024). Self-regulation strategies and behaviors in the initial learning of the viola and violin with the support of software for real-time instrumental intonation assessment. <em>International Journal of Music Education</em> 42(2). <a href="https://doi.org/10.1177/1321103X221128733">DOI</a></li>
+  <li>Tamer, N. C. et al. (2023). High-Resolution Violin Transcription Using Weak Labels. <em>ISMIR 2023</em>. <a href="https://archives.ismir.net/ismir2023/paper/000025.pdf">PDF</a></li>
+  <li>Romani Picas, O. et al. Automatic Assessment of Tone Quality in Violin Music Performance. <em>Frontiers in Psychology</em> [Q1]. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6427949/">PMC</a></li>
+  <li>(2025) AI-Driven Violin Performance Evaluation. <em>GenAI &amp; Digital Media 2025</em>. <a href="https://dl.acm.org/doi/full/10.1145/3734921.3734941">ACM</a></li>
+  <li>(2026) A Survey on 30+ Years of Automatic Singing Assessment and Singing Information Processing. <em>arXiv 2601.12153</em>. <a href="https://arxiv.org/html/2601.12153v1">arXiv</a></li>
+  <li>(2026) Automatic Detection and Analysis of Singing Mistakes for Music Pedagogy. <em>arXiv 2602.06917</em>. <a href="https://arxiv.org/html/2602.06917">arXiv</a></li>
+  <li>Paralinguistic singing attribute recognition (2022). <em>Journal on Audio, Speech &amp; Music Processing</em>. <a href="https://link.springer.com/article/10.1186/s13636-022-00240-z">Springer</a></li>
+  <li>Wu, C.-W., Dittmar, C., Davies, M., Yang, Y.-H., Vogl, R. &amp; Lerch, A. (2018). A Review of Automatic Drum Transcription. <em>IEEE/ACM TASLP</em> [Q1]. <a href="https://ieeexplore.ieee.org/document/8350302/">IEEE Xplore</a></li>
+  <li>(2023) Joint Drum Transcription and Metrical Analysis Based on Periodicity-Aware Multi-Task Learning. <em>IEEE/ACM TASLP</em> [Q1]. <a href="https://ieeexplore.ieee.org/document/10317285/">IEEE Xplore</a></li>
+  <li>Vicar, J. (2014). Automatic Chord Estimation from Audio: A Review. <a href="https://romisatriawahono.net/lecture/rm/survey/computer%20vision/Vicar%20-%20Automatic%20Chord%20Estimation%20from%20Audio%20-%202014.pdf">PDF</a></li>
+  <li>Lerch, A., Arthur, C., Pati, A. &amp; Gururani, S. (2020). An Interdisciplinary Review of Music Performance Analysis. <em>TISMIR</em> 3(1) (open-access journal of ISMIR). <a href="https://transactions.ismir.net/articles/10.5334/tismir.53">DOI</a></li>
+  <li>Vidwans / Gururani / Pati / Lerch — Georgia Tech FBA descriptor series (2016–2018). <a href="https://gtcmt.gatech.edu/student-performance-assessment">project page</a></li>
+  <li>Kim, H., Ramoneda, P., Miron, M. &amp; Serra, X. (2022). An Overview of Automatic Piano Performance Assessment within the Music Education Context. <em>CSEDU 2022</em>. <a href="https://doi.org/10.5220/0011137600003182">DOI</a></li>
+</ul>
+
+<h2 id="verification">9. Verification log</h2>
+<p>This document was compiled by extending the piano-comparison research with multi-instrument-specific searches. Each commercial product was verified against vendor docs + at least one independent third-party review or app-store listing. Each academic paper was verified by accessing the abstract / PDF on the published venue.</p>
+<ul>
+  <li><strong>Cross-instrument umbrella platforms:</strong> SmartMusic (wind fingering specifically verified), Tonara (12+ instruments confirmed), Tomplay (35+ instruments confirmed), Soundslice (fingering / bowing / sticking renderable per features page), Yousician (5 instruments confirmed) — all <strong>high confidence</strong>.</li>
+  <li><strong>Guitar:</strong> Rocksmith+ line-in feedback (high), Fender Play Feedback Mode in Beta (high — multiple 2025 reviews), Simply Guitar binary-feedback criticism (high — third-party reviews), Gibson App AI feedback (medium — vendor page + one review), Fret Zealot LED + integrations (high), Justin Guitar no-AI (high), Songsterr no-listening (high — vendor confirms).</li>
+  <li><strong>Violin:</strong> Trala cents-level pitch + acquisition by Learnfield (high — multiple sources).</li>
+  <li><strong>Voice:</strong> Simply Sing auto-transpose (high), Yousician Voice (high), Smule social-karaoke nature (high), Vanido / Sing Sharp / Erol Singer's Studio features (medium — fewer independent verifications).</li>
+  <li><strong>Drums:</strong> Melodics dual-input MIDI + acoustic (high — vendor-confirmed), Drumeo async teacher feedback (high), Yousician Drums (medium).</li>
+  <li><strong>TonalEnergy:</strong> Tuner-centric position confirmed (high) — note this is <em>not</em> a score-following app and is included as the band/orchestra practice-tool reference.</li>
+  <li><strong>Academic Q1 designations:</strong> IEEE TPAMI (Cont 2010), IEEE/ACM TASLP (Wu et al. 2018, Joint Drum 2023), Frontiers in Psychology / Virtual Reality — all confirmed Q1. Springer Virtual Reality (ImproVisAR — in piano doc) confirmed Q1 in HCI. <em>Applied Sciences</em> [Q2], Frontiers in VR [generally Q1 in CG/multimedia]. TISMIR Q1 status not directly verified — Scimago page exists but quartile not reachable in this session (same as the piano-doc decision).</li>
+  <li><strong>Citation specifics verified in round 3 of the piano doc</strong> (Cont 2010 page range, ReTouche DOI, PercePiano article number, etc.) are carried over unchanged here.</li>
+  <li><strong>Lower-confidence items flagged for codex's verification:</strong>
+    <ul>
+      <li>Fender Play Feedback Mode availability tier (Beta vs GA) — may have changed in 2026.</li>
+      <li>Gibson App AI feedback details — relatively new feature, claims primarily from vendor.</li>
+      <li>Some smaller voice apps (Vanido, Sing Sharp) — single-source confirmation for some features.</li>
+    </ul>
+  </li>
+  <li><strong>Out-of-scope products explicitly considered and excluded:</strong>
+    <ul>
+      <li><em>Pure tuners</em> (BOSS, Korg, Cleartune, GuitarTuna) — TonalEnergy is included as the borderline case because it has a practice-analytics layer; others don't.</li>
+      <li><em>Karaoke without scoring</em> — only Smule is included because it provides a real-time pitch guide (border-line learning support).</li>
+      <li><em>DAWs with "learn" modes</em> (GarageBand, Logic Pro) — these are production tools first.</li>
+      <li><em>Ensemble-management apps</em> (Newzik, forScore, Modacity) — these are reading / annotation / setlist tools.</li>
+    </ul>
+  </li>
+</ul>
+
+<p class="small" style="margin-top:24px">Companion document: <code>competitors.en.html</code> (piano-only deep dive). Both maintained alongside the Piano Coach project.</p>
+
+</body>
+</html>

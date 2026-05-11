@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piano Coach — Competitive & Related Work Landscape</title>
+<style>
+  :root {
+    --bg:#fff; --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --thead:#f6f6f6;
+    --green:#d8f0d6; --yellow:#fdf3cf; --red:#f9d8d8; --gray:#ededed; --blue:#dbe7f5;
+  }
+  *{box-sizing:border-box}
+  body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+       color:var(--fg);background:var(--bg);margin:0;padding:28px 32px;max-width:1700px}
+  h1{font-size:28px;margin:0 0 4px}
+  h2{font-size:22px;margin:40px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+  h3{font-size:16px;margin:20px 0 6px}
+  .subtitle{color:var(--muted);margin:0 0 16px}
+  .toc{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0 0;font-size:13px}
+  .toc a{margin-right:14px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 14px;background:#fafafa;
+          border:1px solid var(--line);border-radius:8px;margin:12px 0;font-size:13px}
+  .legend .key{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:4px;border:1px solid #00000010}
+  .y{background:var(--green)}.p{background:var(--yellow)}.n{background:var(--red)}.na{background:var(--gray);color:var(--muted)}.i{background:var(--blue)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 24px}
+  table{border-collapse:collapse;width:100%;min-width:1500px}
+  th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 9px;
+        vertical-align:top;font-size:12.5px}
+  thead th{background:var(--thead);position:sticky;top:0;z-index:2;text-align:left;
+           font-weight:600;font-size:12px;white-space:nowrap}
+  tbody th{background:#fafafa;position:sticky;left:0;z-index:1;text-align:left;
+           font-weight:600;min-width:210px;max-width:230px}
+  tbody th small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+  td.y{background:var(--green)}td.p{background:var(--yellow)}td.n{background:var(--red)}
+  td.na{background:var(--gray);color:var(--muted)}
+  .profile{border-left:3px solid #c0c8d0;padding:8px 14px;margin:8px 0;background:#fbfbfb}
+  .profile h4{margin:0 0 2px;font-size:14px}
+  .profile .meta{color:var(--muted);font-size:12px;margin:0 0 6px}
+  .profile p{margin:4px 0;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+  .note{background:#fff7e6;border:1px solid #f1d089;border-radius:6px;padding:10px 14px;
+        font-size:13px;margin:16px 0}
+  .refs{font-size:12.5px;color:#333}
+  .refs li{margin:3px 0}
+  code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:12px}
+  a{color:#2056b8}
+  ul,ol{padding-left:22px}
+  .pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#eef1f6;color:#324760;margin-left:4px}
+  .pill.acad{background:#fde9d4;color:#7a4a14}
+  .pill.q1{background:#d6efe0;color:#1f5a36}
+  .small{font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<h1>Piano Coach — Competitive &amp; Related Work Landscape</h1>
+<p class="subtitle">Survey of commercial apps and academic systems for real-time piano-practice feedback · revision 4, 2026-05-11 (added Fingering / hand display dimension + re-verification) · companion to <code>DEVELOPMENT.md</code></p>
+
+<div class="toc">
+  <strong>Jump to:</strong>
+  <a href="#methodology">Methodology</a>
+  <a href="#dimensions">Comparison dimensions</a>
+  <a href="#commercial-table">Commercial apps · table</a>
+  <a href="#commercial-profiles">Commercial apps · profiles</a>
+  <a href="#academic-table">Academic systems · table</a>
+  <a href="#academic-profiles">Academic systems · profiles</a>
+  <a href="#takeaways">Takeaways for Piano Coach</a>
+  <a href="#refs">References</a>
+  <a href="#verification">Verification log</a>
+</div>
+
+<h2 id="methodology">1. Methodology</h2>
+<p>This page is a snapshot from May 2026, intended to position the Piano Coach project (see <code>DEVELOPMENT.md</code>) against the state of the art.</p>
+<ul>
+  <li><strong>Commercial products</strong> were cross-checked against official documentation <em>and</em> independent third-party reviews / app-store screenshots / YouTube demonstrations. Vendor marketing pages alone were never trusted as the sole source — many over-claim "real-time AI feedback" while only doing pitch detection at one-note granularity.</li>
+  <li><strong>Academic systems</strong> are drawn primarily from Q1/Q2 journals (IEEE TPAMI, IEEE TASLP, <em>Scientific Reports</em>, <em>Virtual Reality</em>) and from ACM CHI/TEI/UIST + ISMIR — these are the venues that publish piano-feedback systems with quantitative or user-study evaluation. A handful of historic systems (Piano Tutor, Music Plus One) are included because the modern commercial landscape is genealogically downstream of them.</li>
+  <li><strong>Inclusion criterion:</strong> the product/system must operate <em>against a score</em> (i.e. it knows what was supposed to be played). Pure transcription tools, theory drills, ear-training apps, and sight-reading flashcard tools are out of scope.</li>
+</ul>
+
+<div class="note">
+  <strong>Confidence caveat.</strong> Commercial apps ship feature changes frequently. Where third-party reviews and vendor pages disagreed I noted both. Several apps (e.g. Yousician, Simply Piano) have well-documented criticism in third-party reviews that contradicts marketing claims — those are flagged in the profile sections.
+</div>
+
+<h2 id="dimensions">2. Comparison dimensions</h2>
+<ol>
+  <li><strong>Feedback Type</strong> — what is judged? <em>P</em>itch / <em>T</em>iming-onset / <em>D</em>uration-release / <em>E</em>xplanatory text or analysis.</li>
+  <li><strong>Multi-difficulty</strong> — does the same song have multiple arrangements (Beginner / Intermediate / Advanced)? (Simply Piano-style.)</li>
+  <li><strong>Loop</strong> — can the user select an N-measure segment to repeat?</li>
+  <li><strong>Wait Mode</strong> — pause until the correct note is played? (Flowkey / Synthesia-style.)</li>
+  <li><strong>Teacher integration</strong> — separate teacher console, assignment / gradebook flow.</li>
+  <li><strong>Input modality</strong> — MIDI keyboard, microphone (acoustic), or both.</li>
+  <li><strong>Polyphony</strong> — supports two-hand chordal playing.</li>
+  <li><strong>Score source</strong> — built-in library / MusicXML upload / MIDI upload / photo-OMR.</li>
+  <li><strong>Visualization</strong> — standard 5-line staff / piano roll (falling notes) / mini keyboard / hybrid.</li>
+  <li><strong>Fingering / hand display</strong> — does the product show recommended fingering on the score, or a hand-position video / projection / overlay alongside it? Flowkey's real-pianist video, Synthesia's "Finger Hint Numbers", and SmartMusic's score-attached fingerings are three different idioms here. Piano teachers in our interviews specifically flag fingering as a high-care dimension.</li>
+  <li><strong>Tempo control</strong> — slow-down / speed-up sliders.</li>
+  <li><strong>Post-practice report</strong> — analytics, progress over time, practice time logging.</li>
+  <li><strong>Platform</strong> — iOS / Android / Web / Desktop / VR.</li>
+  <li><strong>Pricing</strong> — free / subscription / one-time / school licence.</li>
+  <li><strong>Target user</strong> — self-learner / student+teacher / school / professional / researcher.</li>
+</ol>
+
+<div class="legend">
+  <span><span class="key y"></span>Yes / full</span>
+  <span><span class="key p"></span>Partial / caveats</span>
+  <span><span class="key n"></span>No</span>
+  <span><span class="key na"></span>N/A or unknown</span>
+  <span>"P / T / D / E" = Pitch / Timing-onset / Duration-release / Explanatory text</span>
+</div>
+
+<h2 id="commercial-table">3. Commercial apps — comparison table</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+  <th>Product</th>
+  <th>Feedback (P·T·D·E)</th>
+  <th>Multi-difficulty</th>
+  <th>Loop</th>
+  <th>Wait Mode</th>
+  <th>Teacher</th>
+  <th>Input</th>
+  <th>Polyphony</th>
+  <th>Score source</th>
+  <th>Visualization</th>
+  <th>Fingering / hand display</th>
+  <th>Tempo</th>
+  <th>Practice report</th>
+  <th>Platform</th>
+  <th>Pricing</th>
+  <th>Target user</th>
+</tr></thead>
+<tbody>
+
+<tr>
+  <th>SmartMusic / MakeMusic Cloud<small>MakeMusic, 1990s→cloud reboot</small></th>
+  <td class="y">P·T·D·<span class="p">e</span><br><small>green/red noteheads; 3 tolerance presets (Lenient / Average / Strict); analytics report</small></td>
+  <td class="n">No multi-arrangement; pieces are graded individually</td>
+  <td class="y">Yes (measure loop)</td>
+  <td class="n">No <em>pedagogical</em> wait — cursor runs in real time. (Does have author-side "Wait for Note On / End of Note / Foot Pedal" accompaniment-pause markers at fermatas / cadenzas; those are sync markers, not learner pause-until-correct.)</td>
+  <td class="y">Full (gradebook, assignments, custom rubrics, Google Classroom sync)</td>
+  <td class="y">Microphone (acoustic / wind / voice) + MIDI</td>
+  <td class="y">Yes</td>
+  <td class="y">Large curated library (band/orchestra/choir/piano methods); MusicXML upload via Finale ecosystem</td>
+  <td>Standard 5-line staff with playback cursor</td>
+  <td class="p">◐ Score-attached fingerings inherited from the published edition; no hand-position video. Method-book / band charts in the library often carry full fingerings.</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes (practice analytics, recordings, teacher review)</td>
+  <td>Web · iOS · Android · Win/Mac</td>
+  <td>~US$40 / yr student; school site licences</td>
+  <td>Schools, band/orchestra/choir, teacher↔student</td>
+</tr>
+
+<tr>
+  <th>Yousician (Piano)<small>Yousician Ltd., Finland</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Notes &amp; onset graded harshly, but reviewers consistently report it ignores note-length / release — you can play staccato and still score "perfect"</small></td>
+  <td class="p">Limited — songs are graded; some have easier/harder variants but not a systematic per-song level menu</td>
+  <td class="y">Yes (drag handles in Practice mode)</td>
+  <td class="n">No (it pushes forward at song tempo)</td>
+  <td class="n">No</td>
+  <td class="y">Microphone or MIDI</td>
+  <td class="y">Yes (hands-separate toggle)</td>
+  <td>1,500+ in-app songs/lessons; no user upload</td>
+  <td>Hybrid: piano-roll bars + simplified staff</td>
+  <td class="y">✓ Finger numbers on notes; hand colour-coded (blue = L, purple = R)</td>
+  <td class="y">Yes (tempo slider, hands-separate)</td>
+  <td class="p">Per-exercise stars/scores; weekly challenges; less detailed than SmartMusic</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>Subscription ≈ US$20 / mo or ~US$120 / yr</td>
+  <td>Self-learner, gamified-practice consumer</td>
+</tr>
+
+<tr>
+  <th>Simply Piano<small>JoyTunes / Simply, Israel</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Microphone-based pitch + onset; no note-length judgement; minimal explanatory text</small></td>
+  <td class="y">Yes — "Essentials / Intermediate / Pre-Advanced" arrangements of the same song</td>
+  <td class="p">Limited — practice short phrases; no free-range section loop</td>
+  <td class="p">Partial — early lessons advance only on correct note; later play mode is timed</td>
+  <td class="n">No</td>
+  <td class="y">Microphone primary; MIDI supported</td>
+  <td class="y">Yes</td>
+  <td>5,000+ in-app songs (simplified arrangements); no user upload</td>
+  <td>Hybrid: large 2-stave roll + falling-note ribbon</td>
+  <td class="y">✓ Finger numbers permanently shown above notes (cannot be toggled off — common criticism)</td>
+  <td class="y">Yes</td>
+  <td class="p">Weekly minutes / streaks; little diagnostic detail</td>
+  <td>iOS · Android · Vision Pro · Android XR</td>
+  <td>Subscription ≈ US$150–170 / yr</td>
+  <td>Adult beginner, casual self-learner</td>
+</tr>
+
+<tr>
+  <th>Flowkey<small>flowkey GmbH, Berlin (Yamaha)</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Wait-Mode pitch matching is rock-solid via MIDI; timing only loosely judged in non-wait mode</small></td>
+  <td class="p">Songs are tagged by 4 levels but not multi-arrangement per song</td>
+  <td class="y">Yes (drag loop boundaries onto the score)</td>
+  <td class="y">Yes — the canonical Wait Mode app</td>
+  <td class="n">No</td>
+  <td class="y">Microphone or MIDI (USB/Bluetooth)</td>
+  <td class="y">Yes (hands-separate)</td>
+  <td>2,000+ songs, video performance side-by-side; no upload</td>
+  <td>Standard staff + finger-overlay video of real hands</td>
+  <td class="y">✓ <strong>Strongest in the market</strong> — real pianist's hand video synced above the score, plus finger numbers on the notation. Loop also loops the hand video.</td>
+  <td class="y">Yes (50/75/100%)</td>
+  <td class="p">Streaks &amp; achievements; light analytics</td>
+  <td>iOS · Android · Web</td>
+  <td>Subscription ≈ US$20 / mo or US$120 / yr</td>
+  <td>Self-learner, especially classical &amp; pop</td>
+</tr>
+
+<tr>
+  <th>Skoove<small>Learnfield Berlin</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>"AI listening" via mic or MIDI; pitch &amp; onset focus</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes (section loop + per-section tempo)</td>
+  <td class="y">Yes (advances on correct note)</td>
+  <td class="n">No</td>
+  <td class="y">Microphone or MIDI (USB / Bluetooth)</td>
+  <td class="y">Yes</td>
+  <td>400+ guided lessons + song library; no upload</td>
+  <td>Standard staff with cursor</td>
+  <td class="y">✓ Finger numbers on notation; explicit "Ode to Joy and Finger Numbers" lesson; video hand demos embedded in lesson previews</td>
+  <td class="y">Yes</td>
+  <td class="p">Streak / level dashboard</td>
+  <td>iOS · Android · Web</td>
+  <td>Subscription ≈ US$20 / mo</td>
+  <td>Beginner → intermediate self-learner</td>
+</tr>
+
+<tr>
+  <th>Piano Marvel<small>Piano Marvel Inc., USA</small></th>
+  <td class="y">P·T·<span class="p">d</span>·<span class="p">e</span><br><small>"Prepare" mode (notes only) vs "Assess" mode (rhythm + notes); SASR sight-reading score; coloured note highlights</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="p">Prepare mode behaves wait-like for note accuracy; Assess mode is real-time</td>
+  <td class="y">Yes — teacher accounts, progress tracking, custom lessons</td>
+  <td class="y">MIDI primary; mic supported</td>
+  <td class="y">Yes</td>
+  <td>~30,000 method-book pieces + classical library</td>
+  <td>Standard staff with playback cursor</td>
+  <td class="y">✓ Finger numbers shown early in a piece and gradually <em>dropped</em> as the learner advances — pedagogically scaffolded</td>
+  <td class="y">Yes</td>
+  <td class="y">Practice time, scoring, sight-reading progress chart</td>
+  <td>Web · iOS · Android · Win/Mac</td>
+  <td>US$15 / mo or ~US$100 / yr</td>
+  <td>Pre-college, private teacher market</td>
+</tr>
+
+<tr>
+  <th>Synthesia<small>Synthesia LLC</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>"Right notes at right time" via MIDI; no audio listening; light feedback</small></td>
+  <td class="n">No (uses whatever the imported MIDI provides)</td>
+  <td class="y">Yes (loops + bookmarks)</td>
+  <td class="y">Yes — "Wait and See" / "Melody Practice" modes</td>
+  <td class="n">No</td>
+  <td class="p">MIDI only (no audio listening)</td>
+  <td class="y">Yes</td>
+  <td>Free imports any MIDI file; small built-in library</td>
+  <td>Falling notes + optional staff toggle; supports lighted-key keyboards</td>
+  <td class="y">✓ "Finger Hint Numbers" labels (1–5) overlaid on the falling-note bars; finger-hint metadata can be authored per song</td>
+  <td class="y">Yes (hands-separate, slow-down)</td>
+  <td class="n">No</td>
+  <td>Win · macOS · iOS · Android</td>
+  <td>One-time US$39 unlock (lifetime)</td>
+  <td>Hobbyist, YouTube tutorial follower</td>
+</tr>
+
+<tr>
+  <th>Tomplay<small>Tombooks SA, Switzerland</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Wait Mode listens for correct notes; no broader assessment / score</small></td>
+  <td class="p">Each piece is published at multiple difficulty levels in the catalogue (curated arrangements)</td>
+  <td class="y">Yes (segment loop)</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes (Teachers &amp; Schools tier)</td>
+  <td class="y">Microphone (Wait Mode); also visual key-light follow</td>
+  <td class="y">Yes</td>
+  <td>~85,000 professionally-recorded interactive scores; sheet PDF + studio-quality backing tracks (not MIDI)</td>
+  <td>Standard staff scrolling with cursor; tap-to-see-key indicator</td>
+  <td class="y">✓ Official curated fingerings per published edition; visual instrument lights up the next key (tap-to-see)</td>
+  <td class="y">Yes (time-stretch without pitch change)</td>
+  <td class="p">Practice tools, not a graded report</td>
+  <td>iOS · Android · Web · Win/Mac</td>
+  <td>Subscription ≈ US$11–17 / mo; per-piece purchase also available</td>
+  <td>Adult amateur, music teacher, ensemble player</td>
+</tr>
+
+<tr>
+  <th>Tonara<small>Tonara Ltd., Israel</small></th>
+  <td class="p"><span class="p">P·T</span>·<span class="n">d</span>·<span class="p">e</span><br><small>"Compare Recording" gives a holistic A–D score across Pitch / Rhythm / Tempo / Fluency. Teacher can hear the recording but the app does <em>not</em> show <em>where</em> the error was on the score</small></td>
+  <td class="n">No</td>
+  <td class="na">N/A (no in-app player)</td>
+  <td class="n">No</td>
+  <td class="y">Yes — designed teacher-first: assignments, chat, stickers, leaderboard, weekly/monthly/yearly progress</td>
+  <td class="y">Microphone (records audio after the fact)</td>
+  <td class="y">Yes</td>
+  <td>Teacher uploads recordings/PDF/video; sheet music marketplace also bundled</td>
+  <td>Score is shown as PDF / image, not interactively rendered</td>
+  <td class="n">✗ No interactive fingering layer (PDF-only score; whatever fingerings exist are baked into the source PDF)</td>
+  <td class="na">N/A</td>
+  <td class="p">A–D scores aggregated; no per-note diagnostic</td>
+  <td>iOS · Android · Web</td>
+  <td>Free for students; teacher plans ~US$15–30 / mo</td>
+  <td>Private piano studios &amp; music schools</td>
+</tr>
+
+<tr>
+  <th>Playground Sessions<small>Playground Sessions, USA (David Sides / Quincy Jones)</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Microphone OR MIDI; explicitly states MIDI gives deeper accuracy</small></td>
+  <td class="y">Yes — each song offers Beginner / Intermediate / Advanced arrangements</td>
+  <td class="y">Yes</td>
+  <td class="p">Lesson scaffolding pauses; song play is timed</td>
+  <td class="n">No</td>
+  <td class="y">Microphone or MIDI (USB)</td>
+  <td class="y">Yes</td>
+  <td>~2,000 songs + video lessons; no user upload</td>
+  <td>Falling-note bars + bottom staff</td>
+  <td class="p">◐ Finger numbers in some content + David Sides video lessons show hand position</td>
+  <td class="y">Yes</td>
+  <td class="p">Session scoring, achievements</td>
+  <td>iOS · Android · Win/Mac</td>
+  <td>~US$18 / mo or US$130 / yr</td>
+  <td>Adult self-learner, pop/rock focus</td>
+</tr>
+
+<tr>
+  <th>Melodics (Keys)<small>Melodics Ltd., New Zealand</small></th>
+  <td class="y">P·T·<span class="p">d</span>·<span class="n">e</span><br><small>MIDI only — "early / late / missed / perfect" per note. Strong timing feedback but no narrative explanation</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes — auto-loops chunks the engine detects you're struggling on</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="p">MIDI only</td>
+  <td class="y">Yes</td>
+  <td>Curated lesson library only; no upload</td>
+  <td>Falling notes + bottom keyboard; no traditional staff</td>
+  <td class="n">✗ No fingering layer — falling-note display only</td>
+  <td class="y">Yes</td>
+  <td class="p">Streaks &amp; scores; less than SmartMusic</td>
+  <td>Win/Mac desktop (no web/mobile player)</td>
+  <td>~US$15 / mo</td>
+  <td>Bedroom producer, finger-drummer, modern-keys learner</td>
+</tr>
+
+<tr>
+  <th>Midiano<small>Bewelge, open-source MIT licence</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Note-correctness check via MIDI; no quantitative score</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes — "Play-along mode waits for you to hit the correct notes"</td>
+  <td class="n">No</td>
+  <td class="p">MIDI only</td>
+  <td class="y">Yes</td>
+  <td>Upload any MIDI; auto-generated sheet music; small song catalogue</td>
+  <td>Falling notes + auto-generated staff side-by-side</td>
+  <td class="n">✗ No (auto-generated sheet rarely carries fingering metadata from raw MIDI)</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td>Web (PWA — runs offline on desktop/mobile)</td>
+  <td>Free</td>
+  <td>Hobbyist, MIDI tinkerer; closest UI cousin of this project</td>
+</tr>
+
+<tr>
+  <th>La Touche Musicale (PianoGo)<small>La Touche Musicale, France</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>MIDI-based mistake detection; reviewers report occasional missed keypresses</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes (waits for correct notes)</td>
+  <td class="n">No</td>
+  <td class="p">MIDI only (USB)</td>
+  <td class="y">Yes (hands-separate)</td>
+  <td>3,000+ songs + user MIDI upload</td>
+  <td>Falling notes + bottom keyboard</td>
+  <td class="p">◐ Some songs include finger numbers; coverage uneven across catalogue</td>
+  <td class="y">Yes</td>
+  <td class="p">Light</td>
+  <td>iOS · Android · Web</td>
+  <td>~US$15 / mo</td>
+  <td>Adult self-learner, pop/anime/games repertoire</td>
+</tr>
+
+<tr>
+  <th>PianoVision<small>Glenn Anderson / PianoVision LLC (Meta Quest)</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>"Pauses the piece until you correct the mistake" — MIDI required for note accuracy</small></td>
+  <td class="n">No (uses imported MIDI)</td>
+  <td class="y">Yes ("snippets" + section practice)</td>
+  <td class="y">Yes — explicit</td>
+  <td class="n">No</td>
+  <td class="p">MIDI (virtual hand-tracked piano also available)</td>
+  <td class="y">Yes</td>
+  <td>1,000+ songs + user MIDI upload</td>
+  <td>Mixed-reality falling notes projected onto the real keyboard</td>
+  <td class="y">✓ Finger-number hints on simpler tunes; MR hand-tracking outlines <em>your own</em> hands. Does <em>not</em> overlay a master-pianist's hand (a known limitation noted by reviewers).</td>
+  <td class="y">Yes</td>
+  <td class="p">Per-section completion; not full analytics</td>
+  <td>Meta Quest 2 / 3 / Pro (VR/MR)</td>
+  <td>One-time + content packs</td>
+  <td>VR-equipped hobbyist</td>
+</tr>
+
+<tr>
+  <th>Pianu<small>Pianu Inc., USA</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Browser-based note-correctness; light gamification (points, badges)</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="p">MIDI (Web MIDI in supported browsers); also click-keyboard</td>
+  <td class="y">Yes</td>
+  <td>Built-in song library + user MIDI upload</td>
+  <td>Falling notes + on-screen keyboard</td>
+  <td class="p">◐ Finger numbers in some lessons; not universal</td>
+  <td class="y">Yes</td>
+  <td class="p">Light</td>
+  <td>Web</td>
+  <td>7-day free trial → US$9.99 / mo or US$99 / yr</td>
+  <td>Browser-first beginner, no install</td>
+</tr>
+
+<tr>
+  <th>Piano Maestro (JoyTunes)<small>JoyTunes / Simply, Israel — kids method-book companion</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Mic-based pitch + onset judgement; per-song star rating; designed around method-book pieces (Faber, Alfred, RCM etc.)</small></td>
+  <td class="n">No</td>
+  <td class="p">Per-exercise replay; no free-range section loop</td>
+  <td class="p">Some method-book exercises behave wait-like; songs are timed</td>
+  <td class="y">Yes — teacher dashboard, assignment workflow (used by ~thousands of private teachers)</td>
+  <td class="y">Microphone primary; MIDI supported</td>
+  <td class="y">Yes</td>
+  <td>2,500+ exercises &amp; songs aligned to standard piano method books; no upload</td>
+  <td>Hybrid: simplified staff + bottom keyboard</td>
+  <td class="y">✓ Method-book-style finger numbers (Faber / Alfred / RCM conventions, depending on the assigned method)</td>
+  <td class="y">Yes</td>
+  <td class="p">Stars, weekly progress, teacher view</td>
+  <td>iPad primary (also iPhone)</td>
+  <td>Free for students with teacher code; teacher subscription</td>
+  <td>Children + private piano teachers (method-book market)</td>
+</tr>
+
+<tr>
+  <th>MuseFlow<small>MuseFlow Inc., USA — AI sight-reading-first</small></th>
+  <td class="y">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Per-note green = perfect / yellow = timing / red = error (mirrors SmartMusic palette); AI-generated next-phrase practice</small></td>
+  <td class="p">Adaptive level system (not multi-arrangement per song per se — the AI generates phrases at the right difficulty)</td>
+  <td class="n">No (AI keeps feeding new phrases)</td>
+  <td class="n">No</td>
+  <td class="n">No (planned)</td>
+  <td class="p">MIDI only (required for feedback)</td>
+  <td class="y">Yes</td>
+  <td>AI-generated sight-reading phrases; no fixed song catalogue (curated repertoire library planned)</td>
+  <td>Standard staff with cursor</td>
+  <td class="n">✗ No fingering layer documented in current product (AI-generated phrases without baked-in fingerings)</td>
+  <td class="y">Yes</td>
+  <td class="p">Consistency / confidence tracking across sessions</td>
+  <td>Web · iPad (Android planned)</td>
+  <td>Subscription</td>
+  <td>Sight-reading-focused adult / intermediate learner</td>
+</tr>
+
+<tr>
+  <th>Yamaha Smart Pianist<small>Yamaha Corporation — Clavinova / hybrid-piano companion</small></th>
+  <td class="n">No real-time error detection — it's a control + playback companion app, not a tutor</td>
+  <td class="n">No</td>
+  <td class="y">Yes (A–B repeat)</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">MIDI direct to the connected Yamaha digital piano</td>
+  <td class="y">Yes</td>
+  <td>Built-in MIDI catalogue per piano model + Yamaha MusicSoft store; <em>"Audio to Score"</em> generates a piano accompaniment from any device audio</td>
+  <td>Standard staff (transposable)</td>
+  <td class="p">◐ Fingerings inherited from the loaded MIDI / built-in lesson scores; no master-hand video</td>
+  <td class="y">Yes</td>
+  <td class="p">Audio &amp; MIDI recording, not assessment</td>
+  <td>iOS · Android — tethered to compatible Yamaha pianos</td>
+  <td>Free (gated to Yamaha hardware owners)</td>
+  <td>Yamaha Clavinova / hybrid-piano owner</td>
+</tr>
+
+<tr>
+  <th>Casio Chordana Play<small>Casio Computer Co. — Casiotone / CDP companion (also generic)</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>"Scoring" mode rates a play-through; less granular than SmartMusic/Yousician</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes (A–B repeat)</td>
+  <td class="p">Linked light-key guidance on supported Casio keyboards</td>
+  <td class="n">No</td>
+  <td class="p">Audio (mic on device) + MIDI to Casio keyboard</td>
+  <td class="y">Yes</td>
+  <td>Built-in songs + user MIDI upload; generates score + chord chart from MIDI</td>
+  <td>Standard staff + piano-roll</td>
+  <td class="p">◐ Auto-generated scores can include fingering; coverage depends on source MIDI</td>
+  <td class="y">Yes (slow-down + transpose)</td>
+  <td class="p">Score per session</td>
+  <td>iOS · Android</td>
+  <td>Free</td>
+  <td>Casio keyboard owner; secondary: generic free-tier learner</td>
+</tr>
+
+<tr>
+  <th>OnlinePianist<small>OnlinePianist, Israel</small></th>
+  <td class="p">P·T·<span class="n">d</span>·<span class="n">e</span><br><small>Shows every note the user plays in real time on the score, even outside the timing window — closer to a live key-trace than an assessment</small></td>
+  <td class="n">No</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="y">MIDI or microphone</td>
+  <td class="y">Yes</td>
+  <td>Step-by-step video lessons + interactive song tutorials; large pop catalogue</td>
+  <td>Staff + falling-note overlay</td>
+  <td class="y">✓ Animated piano tutorial shows finger position per note + step-by-step videos</td>
+  <td class="y">Yes</td>
+  <td class="p">Light</td>
+  <td>iOS · Android · Web</td>
+  <td>Freemium → subscription</td>
+  <td>Pop / song-driven self-learner</td>
+</tr>
+
+<tr>
+  <th>Soundslice<small>Adrian Holovaty et al., USA</small></th>
+  <td class="n">P·T·D·E — none of these. Soundslice is a <em>player</em>, not a listener: it doesn't hear you, it just plays the score for you to play along to</td>
+  <td class="p">User-created arrangements common; not a per-song levels feature</td>
+  <td class="y">Yes — best-in-class snap-to-note loops + waveform-synced loops</td>
+  <td class="n">No</td>
+  <td class="y">Studio / class accounts; assignment lists</td>
+  <td class="n">N/A (no listening)</td>
+  <td class="y">Yes (display only)</td>
+  <td>Author-uploaded scores; supports MusicXML, MIDI, recordings + sync points</td>
+  <td>Best-in-class interactive staff + optional tab/piano-roll views</td>
+  <td class="y">✓ Fingering data renders on staff <em>and</em> on the visual keyboard; engine auto-positions left / right / above / below the note</td>
+  <td class="y">Yes (slow-down without pitch change)</td>
+  <td class="n">No</td>
+  <td>Web (mobile-responsive)</td>
+  <td>Free + creator subscription tiers</td>
+  <td>Music teachers publishing interactive transcriptions / etudes</td>
+</tr>
+
+<tr>
+  <th>Pianote<small>Musora Media, Canada</small></th>
+  <td class="n">No automated real-time judgement. Async: students upload videos; teachers reply in days</td>
+  <td class="n">No</td>
+  <td class="y">Yes (in lesson player)</td>
+  <td class="n">No</td>
+  <td class="y">Yes (real human instructors review uploads)</td>
+  <td class="n">N/A</td>
+  <td class="y">Yes</td>
+  <td>Curated video courses + sheet PDFs</td>
+  <td>Video + downloadable sheet</td>
+  <td class="y">✓ Live human-teacher video — hand position fully visible (multiple camera angles in lessons)</td>
+  <td class="y">Yes (lesson player)</td>
+  <td class="n">No</td>
+  <td>Web · iOS · Android</td>
+  <td>US$25–30 / mo</td>
+  <td>Adult self-learner who wants human teacher feedback</td>
+</tr>
+
+<tr>
+  <th>Hoffman Academy<small>Hoffman Academy, USA</small></th>
+  <td class="n">No real-time feedback at all — pre-recorded video lessons + audio play-along tracks</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="n">No</td>
+  <td class="p">Optional async video review</td>
+  <td class="n">N/A</td>
+  <td class="y">Yes</td>
+  <td>Built-in curriculum</td>
+  <td>Video + printable sheet</td>
+  <td class="y">✓ Mr Hoffman's video lessons literally teach finger numbers as their own topic; hand position fully visible</td>
+  <td class="p">Limited</td>
+  <td class="n">No</td>
+  <td>Web · iOS · Android</td>
+  <td>Free tier + premium</td>
+  <td>Children / family beginner</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<h2 id="commercial-profiles">4. Commercial apps — profiles</h2>
+<p class="small">Short context for each row above. Caveats / criticism marked explicitly.</p>
+
+<div class="grid">
+
+<div class="profile">
+  <h4>SmartMusic (MakeMusic Cloud)</h4>
+  <p class="meta">Education-grade · founded 1990s as Vivace; modern cloud rebrand under MakeMusic Cloud · derived from CMU work</p>
+  <p>Most aligned reference target for Piano Coach. Implements the exact green/red notehead UI Piano Coach is replicating, plus tolerance presets (Lenient / Average / Strict), measure-loop, tempo control, count-in, and a full teacher-grading workflow. Heavily school-focused (band/orchestra/choir) — piano is supported but not the centre of the catalogue. The pedigree traces back to Roger Dannenberg's <em>Piano Tutor</em> work at CMU.</p>
+</div>
+
+<div class="profile">
+  <h4>Yousician (Piano)</h4>
+  <p class="meta">Consumer mass-market · Finland · multi-instrument (guitar, bass, ukulele, voice, piano)</p>
+  <p>Listens via mic. Has the broadest casual user base in piano apps. The third-party-reviewer consensus is that it judges pitch and onset but <strong>ignores note-length / release</strong> — you can play a Moonlight Sonata staccato and still score "perfect". Practice mode supports loop and per-section tempo. No teacher mode.</p>
+</div>
+
+<div class="profile">
+  <h4>Simply Piano</h4>
+  <p class="meta">Consumer · Israel · JoyTunes / Simply company portfolio</p>
+  <p>The most-cited example of per-song multi-difficulty: a single piece (e.g. "Imagine") is graded at Essentials / Intermediate / Pre-Advanced and the simplified arrangement is generated automatically from a base. Linear curriculum is the core experience; the "PLAY" song library unlocks ~30% into the curriculum. Microphone primary; very approachable; criticised for being a treadmill that doesn't transfer to real sheet reading.</p>
+</div>
+
+<div class="profile">
+  <h4>Flowkey</h4>
+  <p class="meta">Consumer · Berlin · partly owned by Yamaha</p>
+  <p>The canonical <em>Wait Mode</em> app — it literally pauses the score until the correct note is played, then resumes. Many lessons start in Wait Mode and graduate to timed mode at 50% → 75% → 100% tempo. MIDI feedback is noted as fast and accurate. Section-loop is by drag-handle on the score. Notably, Flowkey's wait-mode design is the <em>opposite</em> of what Piano Coach wants: PC's premise is "cursor moves with the metronome, regardless of player accuracy" (SmartMusic-style).</p>
+</div>
+
+<div class="profile">
+  <h4>Skoove</h4>
+  <p class="meta">Consumer · Berlin · Learnfield</p>
+  <p>Positioned between Flowkey and Simply Piano. AI-listening via mic or MIDI. Has both wait-mode lesson advancement and per-section tempo/loop. Often described as more song-focused and less rigidly curricular than Simply Piano.</p>
+</div>
+
+<div class="profile">
+  <h4>Piano Marvel</h4>
+  <p class="meta">Pre-college / private studio · USA</p>
+  <p>Teacher-market alternative to SmartMusic. Two modes: <em>Prepare</em> (note accuracy only, behaves wait-like) and <em>Assess</em> (rhythm + notes in real time, scored). Notable for its SASR sight-reading benchmark, which generates a longitudinal sight-reading progress chart per student. Teacher dashboard with practice tracking. MIDI is the primary input.</p>
+</div>
+
+<div class="profile">
+  <h4>Synthesia</h4>
+  <p class="meta">Hobbyist / "YouTube piano tutorial" world · one-time licence US$39</p>
+  <p>The defining "falling notes on a virtual keyboard" experience. MIDI-only. Imports any MIDI file the user supplies. Has Wait &amp; See mode. No audio listening, no grading, no analytics — it's a learning <em>player</em> rather than an assessor. Compatibility with lighted-key keyboards is a unique angle.</p>
+</div>
+
+<div class="profile">
+  <h4>Tomplay</h4>
+  <p class="meta">Interactive sheet music + professional backing tracks · Switzerland</p>
+  <p>~85,000 scores with studio-recorded backing audio (not MIDI). Wait Mode listens via mic for correct notes. Loop + tempo (time-stretch without pitch change) + transposition. Teachers &amp; Schools tier. Closest UI-and-catalogue cousin of Soundslice but with audio listening; closest cousin of Flowkey but with a much larger and more classical-/ensemble-oriented catalogue.</p>
+</div>
+
+<div class="profile">
+  <h4>Tonara</h4>
+  <p class="meta">Teacher-first studio platform · Israel · "Tonara Studio"</p>
+  <p>Different model from everything else: students record themselves (asynchronously) and the AI's <em>Compare Recording</em> engine grades the recording vs the teacher's reference recording on Pitch / Rhythm / Tempo / Fluency, returning an A–D letter score. <strong>Tonara's public help docs and third-party reviews do not surface any on-score error-position display</strong> — the user-facing output is the four dimensional A–D scores plus the raw audio playback (and stickers/badges on top). If on-score visualisation exists internally we couldn't verify it from public sources. This is the gap the user's question explicitly called out as an opportunity.</p>
+</div>
+
+<div class="profile">
+  <h4>Playground Sessions</h4>
+  <p class="meta">Consumer · USA · branded with Quincy Jones &amp; David Sides</p>
+  <p>Mic + MIDI hybrid. The recent (2024) mic-without-cable mode is a marketing focus. Strong per-song multi-difficulty (Beginner / Intermediate / Advanced arrangements) similar to Simply Piano. Video-driven lessons.</p>
+</div>
+
+<div class="profile">
+  <h4>Melodics</h4>
+  <p class="meta">MIDI-keys + pads + drums · New Zealand</p>
+  <p>MIDI-only. The most timing-strict commercial app in the list — explicit <em>early / late / missed / perfect</em> labels per note. Auto-loops the chunks the engine detects you're struggling on. Falling-note UI, no traditional staff. Producer-leaning curriculum (hip-hop, electronic, R&amp;B) rather than classical.</p>
+</div>
+
+<div class="profile">
+  <h4>Midiano</h4>
+  <p class="meta">Free web app · Bewelge · open-source on GitHub (MIT licence)</p>
+  <p>The closest free-tier cousin in UI to what Piano Coach is building (falling notes + auto-generated staff side-by-side). MIDI only. Play-along mode is wait-mode. Imports any user MIDI. Runs as a PWA offline. Useful as a reference for UI/UX patterns; lacks any assessment or report.</p>
+</div>
+
+<div class="profile">
+  <h4>La Touche Musicale</h4>
+  <p class="meta">Consumer / pop-leaning · France</p>
+  <p>MIDI-only with mistake detection + wait-mode. User MIDI import is a distinguishing feature. Repertoire skews pop / anime / video game / movie themes. Reviewers note intermittent MIDI registration glitches.</p>
+</div>
+
+<div class="profile">
+  <h4>PianoVision</h4>
+  <p class="meta">Meta Quest VR/MR · USA · indie</p>
+  <p>The leading MR piano-learning app. Projects falling notes onto the real keyboard via passthrough; pauses on a wrong note. Hand-tracking allows playing on a virtual piano too, but MIDI is needed for actual feedback. "Memory Engine" gradually weans the user off the visual aid.</p>
+</div>
+
+<div class="profile">
+  <h4>Pianu</h4>
+  <p class="meta">Browser-based · USA</p>
+  <p>Web-first, no install, light gamification. Note-correctness only; modest catalogue.</p>
+</div>
+
+<div class="profile">
+  <h4>Piano Maestro (JoyTunes)</h4>
+  <p class="meta">Method-book companion for kids + private teachers · Israel · JoyTunes / Simply</p>
+  <p>The sibling of Simply Piano aimed at younger learners and the private-teacher channel. Tightly aligned with standard piano method books (Faber, Alfred, RCM, etc.), so the teacher market that uses these methods can drop it in without rebuilding curriculum. Real-time mic feedback like Simply Piano but star-rated and exercise-shaped. Teacher dashboard included.</p>
+</div>
+
+<div class="profile">
+  <h4>MuseFlow</h4>
+  <p class="meta">AI sight-reading-first app · USA</p>
+  <p>The freshest entrant in the comparison. Generative AI feeds the learner an indefinite stream of new sight-reading phrases, adaptive in difficulty; per-note feedback is green / yellow / red — same colour vocabulary as SmartMusic. MIDI-only. Sits in a different lane from PC (it doesn't practise a fixed score) but is the most credible "AI piano coach" branding currently in market.</p>
+</div>
+
+<div class="profile">
+  <h4>Yamaha Smart Pianist</h4>
+  <p class="meta">Manufacturer companion app · Yamaha — gated to Yamaha digital pianos</p>
+  <p>Not a tutor. Bundled control + visualisation companion for Yamaha Clavinova / hybrid / NU series. Strengths: deep MIDI integration with the connected piano, an "Audio to Score" feature that generates a piano accompaniment from any audio on the device, score display, slow-down. <strong>No automated error detection or assessment.</strong> Included to capture the manufacturer-companion-app pattern — Roland's Piano Partner 2 and Korg's Module sit in roughly the same lane and would behave similarly in this table.</p>
+</div>
+
+<div class="profile">
+  <h4>Casio Chordana Play</h4>
+  <p class="meta">Manufacturer companion (also generic) · Casio · free</p>
+  <p>Casio's free companion for its Casiotone / CDP / Privia ranges, but it works as a generic MIDI score tool too. Displays score + piano-roll, A–B repeat, transpose, slow-down. Has a per-session scoring feature (less granular than SmartMusic/Yousician). Notably it can generate a score + chord chart from any MIDI file — similar in spirit to Yamaha's Audio-to-Score.</p>
+</div>
+
+<div class="profile">
+  <h4>OnlinePianist</h4>
+  <p class="meta">Pop-song-driven · Israel</p>
+  <p>Mostly a video-and-tutorial product. Notable for an unusual UI choice: when the user plays, every note they hit is mirrored live on the score (even outside the timing window), which is closer to a key-trace than a graded assessment. Useful boundary case — shows that "real-time feedback" can also just mean "live mirror" without judging anything.</p>
+</div>
+
+<div class="profile">
+  <h4>Soundslice</h4>
+  <p class="meta">Interactive sheet music platform · USA · Adrian Holovaty (Django co-creator)</p>
+  <p>Important contrast: Soundslice has the best interactive-score-rendering and loop UX in the entire commercial landscape, but it <strong>doesn't listen to the user at all</strong>. It's a player + transcription tool. Mentioning it explicitly clarifies the design space — gorgeous score UX is solved; the real differentiator is the listening + diagnosis layer.</p>
+</div>
+
+<div class="profile">
+  <h4>Pianote</h4>
+  <p class="meta">Online piano school · Canada · Musora Media (Drumeo, Guitareo, Singeo)</p>
+  <p>"Real teachers" play, explicitly positioned against gamified apps. Async video-feedback model: a student uploads a video, an instructor responds in days. No automated real-time grading; the practice player has loop + tempo.</p>
+</div>
+
+<div class="profile">
+  <h4>Hoffman Academy</h4>
+  <p class="meta">Children-friendly video-based · USA</p>
+  <p>Pre-recorded video curriculum (Mr Hoffman's series). No real-time listening at all. Included as the floor of the comparison — what "no automated feedback whatsoever" looks like.</p>
+</div>
+
+</div>
+
+<h2 id="academic-table">5. Academic systems &amp; research — comparison table</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+  <th>System / paper</th>
+  <th>Year · venue</th>
+  <th>Core technique</th>
+  <th>Feedback (P·T·D·E)</th>
+  <th>Wait Mode / score-follow</th>
+  <th>Input</th>
+  <th>Polyphony</th>
+  <th>Visualization</th>
+  <th>Hand / gesture display</th>
+  <th>User study</th>
+  <th>Open source / dataset</th>
+  <th>Relevance to Piano Coach</th>
+</tr></thead>
+<tbody>
+
+<tr>
+  <th>Piano Tutor<small>Dannenberg, Sanchez, Joseph, CMU</small></th>
+  <td>1990 (ICMC, Glasgow + <em>Interface / JNMR</em> 19(2-3)); 1992 Multimedia Symposium + ACM Press chapter; 1993 BATS<span class="pill acad">classic</span></td>
+  <td>Score-following + rule-based expert system + multimedia tutorial branching</td>
+  <td class="y">P·T·D·E — wrong / missed / extra notes; too-short / too-long / early / late; expert system selects multimedia "remedy"</td>
+  <td class="y">Score-following (not blocking wait mode — system tolerates errors and continues)</td>
+  <td>MIDI (early-90s digital pianos)</td>
+  <td class="y">Yes (polyphonic score following was a contribution)</td>
+  <td>Notation + multimedia lesson</td>
+  <td class="p">◐ Multimedia "remedy" branch could include recommended fingering as a tutorial response, but not as a continuous overlay</td>
+  <td class="y">Yes — beginner-student studies</td>
+  <td class="n">No (proprietary; lineage → SmartMusic)</td>
+  <td>Direct ancestor of SmartMusic. Establishes the "wrong / missing / extra / too-short / too-long / early / late" taxonomy that PC's <code>matcher.ts</code> implements.</td>
+</tr>
+
+<tr>
+  <th>Music Plus One / Informatics Philharmonic<small>C. Raphael, Indiana</small></th>
+  <td>2001 ICMC → ongoing<span class="pill acad">classic</span></td>
+  <td>Hidden Markov Model score-following + belief network for tempo prediction + phase-vocoder time-stretching of pre-recorded orchestra</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="n">E</span> — system <em>listens</em> but for synchronisation, not for grading the soloist</td>
+  <td class="y">Yes — real-time anticipatory tracking is the contribution</td>
+  <td>Acoustic audio (microphone)</td>
+  <td class="y">Yes</td>
+  <td>(Performance system, not a tutoring UI)</td>
+  <td class="n">✗ Audio-only system; no learner UI</td>
+  <td class="y">Yes — concert performances</td>
+  <td class="p">Demo videos; some code historically</td>
+  <td>Establishes the modern statistical formulation of real-time audio-to-score alignment that PC's DTW alignment is a simpler cousin of.</td>
+</tr>
+
+<tr>
+  <th>Antescofo<small>A. Cont, IRCAM / INRIA</small></th>
+  <td>2008→ongoing (NIME 2008; IEEE TPAMI 2010)<span class="pill q1">Q1</span></td>
+  <td>Anticipatory polyphonic score-follower + synchronous programming language for electronics</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="n">E</span> — performance tracking for live-electronics, not learner grading</td>
+  <td class="y">Yes — concert-grade real-time</td>
+  <td>Acoustic audio (microphone)</td>
+  <td class="y">Yes (polyphonic)</td>
+  <td>(Composition / performance system, not tutor UI)</td>
+  <td class="n">✗ Audio-only score-follower for live electronics; no hand UI</td>
+  <td class="y">Used in performance worldwide (NY Phil, Berlin Phil, etc.)</td>
+  <td class="y">Available from IRCAM Forum</td>
+  <td>The other reference point (with Music Plus One) for real-time audio-to-score alignment as a research-grade problem.</td>
+</tr>
+
+<tr>
+  <th>Nakamura, Yoshii, Katayose — Performance Error Detection &amp; Post-Processing<small>Kyoto U / Kwansei Gakuin</small></th>
+  <td>ISMIR 2017 + JNMR follow-ups</td>
+  <td>HMM-based polyphonic symbolic alignment + explicit error model (wrong / missed / extra notes) + post-processing for cleanup</td>
+  <td class="y">P·T·D·<span class="n">e</span> — symbolic level: wrong-pitch, extra, missing, ornamentation, jumps and repeats</td>
+  <td class="y">Real-time follow-up versions exist (Nakamura &amp; Nakamura, EUSIPCO 2015)</td>
+  <td>MIDI (symbolic)</td>
+  <td class="y">Yes (polyphonic, 60 classical excerpts × 3 pianists)</td>
+  <td>Reference matching UI for inspection</td>
+  <td class="n">✗ Symbolic alignment; inspection UI only, no hand visualisation</td>
+  <td class="y">Quantitative evaluation on 43,608 notes</td>
+  <td class="y">Yes — algorithm + GUI tool open-source (<a href="https://midialignment.github.io/">midialignment.github.io</a>)</td>
+  <td><strong>The single most directly applicable academic work for PC's matcher.</strong> Their error taxonomy and the post-processing cleanup approach map almost 1:1 onto what PC needs.</td>
+</tr>
+
+<tr>
+  <th>MirrorFugue / Andante<small>X. Xiao, H. Ishii, MIT Media Lab</small></th>
+  <td>TEI 2011 / 2014; CHI 2016</td>
+  <td>Projection-mapping of teacher's hand gestures and "walking" musical figures onto the keyboard</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — embodied / visual representation, not error grading</td>
+  <td class="n">N/A</td>
+  <td>MIDI (Disklavier player piano)</td>
+  <td class="y">Yes</td>
+  <td>Projection onto keys, no traditional staff</td>
+  <td class="y">✓ <strong>Core contribution</strong> — projected hand-gesture visualisation onto the keyboard. <em>Andante</em> uses "walking" figurines on keys.</td>
+  <td class="y">Yes (multiple studies)</td>
+  <td class="p">Research prototypes</td>
+  <td>Establishes the HCI tradition of "instrument-as-surface" feedback — a different design path from PC's "screen with staff", worth knowing about for future MR pivots.</td>
+</tr>
+
+<tr>
+  <th>ADEPT<small>L. Gerry, S. Dahl, S. Serafin, Aalborg</small></th>
+  <td>SMC 2019</td>
+  <td>Magic-Leap MR: student wears HMD, sees teacher's first-person POV virtually overlaid on their own hands; spatial audio</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — embodied imitation, not direct error feedback</td>
+  <td class="n">N/A</td>
+  <td>Visual (overlay)</td>
+  <td class="y">Yes</td>
+  <td>First-person MR overlay</td>
+  <td class="y">✓ Virtual overlay of teacher's hands from teacher's first-person POV onto the student's view</td>
+  <td class="y">Pilot</td>
+  <td class="n">No</td>
+  <td>MR-based pedagogy reference if PC ever wants a Quest port.</td>
+</tr>
+
+<tr>
+  <th>Following the Master's Hands ("Pianoverse")<small>CHI EA 2023, MIT/EPFL</small></th>
+  <td>CHI Extended Abstracts 2023</td>
+  <td>Capture pipeline for piano performances → MR replay on Quest Pro</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — observation, not grading</td>
+  <td class="n">N/A</td>
+  <td>Visual (MR replay)</td>
+  <td class="y">Yes</td>
+  <td>MR overlay of recorded hands on real piano</td>
+  <td class="y">✓ Capture pipeline for performer hands → MR replay on Quest Pro</td>
+  <td class="y">Yes (small)</td>
+  <td class="n">No</td>
+  <td>Adjacent work, same lab tradition as ReTouche.</td>
+</tr>
+
+<tr>
+  <th>ReTouche<small>Arslan, Noh, Tamashiro, Xiao</small></th>
+  <td>CHI 2026 (full paper)<span class="pill q1">CHI</span></td>
+  <td>AI pipeline (YouTube → MIDI via transcription) + projected falling-notes + life-sized projected hands + Disklavier playback; recording + replay; sectional control</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — reflective self-review of one's own recorded playing, no automated grading per se</td>
+  <td class="n">No</td>
+  <td>MIDI (Disklavier) for playback; reflection is on user's own recording</td>
+  <td class="y">Yes</td>
+  <td>Falling-notes + life-sized hand projection on keyboard</td>
+  <td class="y">✓ Life-sized hand projection extracted by AI from YouTube videos, key-aligned with the Disklavier</td>
+  <td class="y">Yes: structured-observation n=18, autoethnography n=3, teacher focus group n=4</td>
+  <td class="n">No (Disklavier-dependent)</td>
+  <td>State-of-the-art HCI vision for piano practice — confirms there is published academic appetite for self-guided practice systems with rich feedback.</td>
+</tr>
+
+<tr>
+  <th>PercePiano dataset<small>Park, Kim et al., Seoul Nat'l U / Yonsei U</small></th>
+  <td>Scientific Reports 2024 (Nature)<span class="pill q1">Q1</span></td>
+  <td>Expert-annotated dataset of multilevel perceptual features on piano performances + baseline evaluation benchmark</td>
+  <td class="y">P·T·D·E — full multilevel perception annotations (timbre, articulation, phrasing, emotion, naturalness)</td>
+  <td class="n">N/A (dataset paper)</td>
+  <td>Audio + MIDI</td>
+  <td class="y">Yes</td>
+  <td>—</td>
+  <td class="n">✗ Dataset only</td>
+  <td class="y">Annotation study</td>
+  <td class="y">Yes — 1,202 segments, 12,652 annotations, released openly</td>
+  <td>The reference dataset if PC ever wants to go beyond pitch+onset into "how musical was it" feedback.</td>
+</tr>
+
+<tr>
+  <th>Expert &amp; Novice Evaluations of Piano Performances<small>Y. Jiang et al., U. Richmond</small></th>
+  <td>ISMIR 2023</td>
+  <td>Mixed-methods evaluation of 83 performances by 21 players, rated by experts AND novice players</td>
+  <td class="y">P·T·D·E — qualitative critique categories empirically derived</td>
+  <td class="n">N/A</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">✗ Evaluation study, no UI</td>
+  <td class="y">21 players × 83 performances × expert + novice raters</td>
+  <td class="y">Public dataset of evaluations</td>
+  <td><strong>The single best paper to guide PC's feedback-text design.</strong> Identifies which concrete piano techniques are most "invisible" to novices and therefore highest-value targets for software detection.</td>
+</tr>
+
+<tr>
+  <th>ImproVisAR<small>Deja et al.</small></th>
+  <td>Springer <em>Virtual Reality</em> 2025<span class="pill q1">Q1</span></td>
+  <td>AR piano-roll for teaching improvisation, co-designed with teaching experts; structured learning modes</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — guided structure, not error grading</td>
+  <td class="n">N/A</td>
+  <td>MIDI + AR overlay</td>
+  <td class="y">Yes</td>
+  <td>AR falling notes + standard notation</td>
+  <td class="p">◐ AR piano-roll provides chord/scale guidance but not hand visualisation per se</td>
+  <td class="y">Yes</td>
+  <td class="n">No</td>
+  <td>Shows the AR design language is now journal-grade, which is useful framing.</td>
+</tr>
+
+<tr>
+  <th>Skill-Adaptive Ghost Instructors<small>CHI 2026 (full paper)</small></th>
+  <td>CHI 2026<span class="pill q1">CHI</span></td>
+  <td>VR piano with a semi-transparent "ghost hand" of a reference performer; opacity adapts to the learner's accuracy in real time</td>
+  <td class="p"><span class="n">P·T·D</span>·<span class="p">e</span> — implicit feedback via adaptive opacity, no explicit grading</td>
+  <td class="n">No (continuous-cue paradigm)</td>
+  <td>VR hand-tracking + audio</td>
+  <td class="y">Yes</td>
+  <td>Ghost-hand overlay in VR</td>
+  <td class="y">✓ Semi-transparent ghost hand with <em>adaptive transparency</em> — opacity decreases as the learner's accuracy improves</td>
+  <td class="y">Yes — within-subjects N=30, immediate + 10-min retention</td>
+  <td class="n">No</td>
+  <td>Directly addresses the over-reliance problem that wait-mode-style apps have — adaptive transparency could be a future PC feature.</td>
+</tr>
+
+<tr>
+  <th>Lerch, Arthur, Pati, Gururani — Music Performance Analysis review<small>Georgia Tech</small></th>
+  <td>TISMIR 2020 (canonical MPA survey)</td>
+  <td>Interdisciplinary survey of music performance parameters, modelling, and assessment</td>
+  <td class="y">P·T·D·E — surveys all dimensions</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="n">✗ Survey paper</td>
+  <td class="n">No (survey)</td>
+  <td class="n">No</td>
+  <td>The single best entry point to the entire MPA literature. Cite when arguing PC sits in a real research field.</td>
+</tr>
+
+<tr>
+  <th>Georgia Tech objective-descriptor series<small>Vidwans, Gururani, Pati, Wu, Lerch — 2016–2018; Kim, Ramoneda, Miron, Serra — 2022</small></th>
+  <td>AES 2017 / Applied Sci 2018 / DLfM 2018 / CSEDU 2022</td>
+  <td>Score-dependent vs score-independent feature framework; DNN-based assessment outperforming hand-crafted features; Kim et al. then aggregate the literature for piano education specifically</td>
+  <td class="y">P·T·D·E — assesses note accuracy, rhythmic accuracy, tone, musicality</td>
+  <td>—</td>
+  <td>Audio (FBA — Florida Band-Auditions dataset)</td>
+  <td class="y">Yes</td>
+  <td>—</td>
+  <td class="n">✗ Assessment papers, no learner UI</td>
+  <td class="y">Cross-validated on FBA dataset</td>
+  <td class="p">Code on Lerch lab GitHub; FBA dataset access-controlled</td>
+  <td>Provides the framework PC's "duration / dynamics / articulation" feedback can build on if it expands beyond pitch+onset.</td>
+</tr>
+
+<tr>
+  <th>AR/VR piano tutoring feedback — mini review<small>Frontiers in Virtual Reality, 2023</small></th>
+  <td>Frontiers Virtual Reality 2023<span class="pill q1">Q1</span></td>
+  <td>Review article: catalogues feedback modalities (MIDI / visual / audio / tactile) in 30+ AR/VR piano systems</td>
+  <td class="y">P·T·D·E — surveys all four</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td class="p">◐ Review article — surveys ~30 AR/VR piano systems, many of which use hand projection or ghost-hand overlays</td>
+  <td class="n">No (review)</td>
+  <td class="n">No</td>
+  <td>One-stop entry point for the AR/VR piano-tutor literature.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<h2 id="academic-profiles">6. Academic systems &amp; research — profiles</h2>
+
+<div class="grid">
+
+<div class="profile">
+  <h4>Piano Tutor (Dannenberg, Sanchez et al., CMU)</h4>
+  <p class="meta">First reported at ICMC 1990 (Glasgow) + <em>Interface / JNMR</em> 19(2-3) 1990 · CMU · the genealogical root of SmartMusic</p>
+  <p>The first complete computer system that combined polyphonic score-following, an expert-system that analysed where the student's playing went wrong, and a multimedia "remedial branch" delivered as a tutorial. Dannenberg's score-following patents flowed downstream into <em>Coda Music Technology</em>'s SmartMusic. The error taxonomy ("wrong / missing / extra / too-short / too-long / early / late") that this system pioneered is essentially what the piano-coach <code>matcher.ts</code> implements.</p>
+</div>
+
+<div class="profile">
+  <h4>Music Plus One (Raphael, Indiana U)</h4>
+  <p class="meta">2001 → ongoing · Indiana · ICMC, IEEE pubs</p>
+  <p>HMM-based audio score-following with a belief network for tempo prediction. Built for <em>accompaniment</em> rather than tutoring (the system follows a soloist and time-stretches a pre-recorded orchestra to match), but is the canonical statistical formulation of real-time audio-to-score alignment for soloistic music. The same techniques are what allow tutoring systems to know "where" in the score the player is.</p>
+</div>
+
+<div class="profile">
+  <h4>Antescofo (Cont, IRCAM)</h4>
+  <p class="meta">IRCAM / INRIA · NIME 2008, IEEE TPAMI 2010 [Q1] · performance-grade</p>
+  <p>The other half of the modern score-following canon, focused on contemporary classical performance with live electronics. Concerts at NY Philharmonic, Berlin Philharmonic, etc. — proves the technique is robust enough for stage use. Algorithmically it's more anticipatory than Music Plus One.</p>
+</div>
+
+<div class="profile">
+  <h4>Nakamura et al. — Performance Error Detection (ISMIR 2017)</h4>
+  <p class="meta">Kyoto U / Kwansei Gakuin · ISMIR 2017</p>
+  <p>Most directly applicable academic paper for PC's matcher. Defines an HMM with explicit error types (wrong-pitch, extra, missing, ornamentation, jumps and repeats) for polyphonic symbolic alignment, plus a post-processing pass that corrects local mis-alignments. Algorithm + GUI tool open-source at <code>midialignment.github.io</code>. Evaluated on 60 classical excerpts × 3 pianists = 43,608 notes. Real-time follow-ups (Nakamura &amp; Nakamura, EUSIPCO 2015) extend the work to live performance with arbitrary repeats and skips.</p>
+</div>
+
+<div class="profile">
+  <h4>MirrorFugue / Andante (Xiao &amp; Ishii, MIT Media Lab)</h4>
+  <p class="meta">TEI 2011, CHI · MIT Media Lab Tangible Media Group</p>
+  <p>Embodied / projected visualisation of a remote pianist's hands on a local Disklavier; later <em>Andante</em> animates "walking" figures over the keys to convey musical motion. Different design space than PC (no error feedback), but cited here because <em>the instrument-as-surface</em> branch of the literature is led by this group and ReTouche (below) is its 2026 culmination.</p>
+</div>
+
+<div class="profile">
+  <h4>ADEPT (Gerry, Dahl, Serafin, SMC 2019)</h4>
+  <p class="meta">Aalborg U · SMC 2019</p>
+  <p>Magic-Leap MR prototype: the student sees a virtual overlay of the teacher's hands from a first-person POV, with spatial audio cues. Inspired by MirrorFugue's offset metaphors. Small pilot study.</p>
+</div>
+
+<div class="profile">
+  <h4>Following the Master's Hands / Pianoverse (CHI EA 2023)</h4>
+  <p class="meta">CHI EA 2023 · MIT-affiliated</p>
+  <p>Capture pipeline for piano performances, replayed in MR on Quest Pro — see the recorded performer's hands while you play. Closely related to ReTouche.</p>
+</div>
+
+<div class="profile">
+  <h4>ReTouche (Arslan, Noh, Tamashiro, Xiao — CHI 2026)</h4>
+  <p class="meta">CHI 2026 full paper · MIT Media Lab</p>
+  <p>Most recent state-of-the-art HCI work on self-guided piano practice. Pipeline: YouTube video → AI MIDI extraction → projection of synchronised falling notes + life-sized projected hands on a Disklavier whose keys also move. Practice controls: variable speed, sectional playback, segment merging, record-and-replay. User studies: structured observation (n=18), autoethnography (n=3), teacher focus group (n=4). Establishes that there is academic + pedagogical appetite for serious self-guided practice tools — exactly PC's niche, minus the Disklavier requirement.</p>
+</div>
+
+<div class="profile">
+  <h4>PercePiano dataset (Park, Kim et al., <em>Scientific Reports</em> 2024)</h4>
+  <p class="meta">Seoul Nat'l U / Yonsei U · <em>Scientific Reports</em> 2024 [Nature, Q1]</p>
+  <p>Expert-annotated open dataset, 1,202 segments × 12,652 annotations, multilevel perceptual features (not just notes but timbre, phrasing, articulation, emotional conveyance). Comes with an evaluation benchmark and metric. The reference dataset for any future "musical quality" feedback layer beyond pitch+timing.</p>
+</div>
+
+<div class="profile">
+  <h4>Expert &amp; Novice Evaluations (Jiang et al., ISMIR 2023)</h4>
+  <p class="meta">U. Richmond · ISMIR 2023</p>
+  <p>Mixed-methods study: 21 players × 83 performances, rated by both expert teachers and novice <em>player</em>-peers. Identifies which piano techniques are most "invisible" to novice listeners — and explicitly argues that these are the highest-value targets for software-aided feedback. This paper, more than any other in the literature, justifies why a tool like PC has a research-grounded reason to exist.</p>
+</div>
+
+<div class="profile">
+  <h4>ImproVisAR (Deja et al., <em>Virtual Reality</em> 2025)</h4>
+  <p class="meta">Springer <em>Virtual Reality</em> 2025 [Q1]</p>
+  <p>AR piano-roll for <em>teaching improvisation</em> — a less-studied corner of piano pedagogy. Co-designed with teaching experts. Adjacent rather than directly competitive to PC but shows AR piano UI is now a Q1-journal-grade research area.</p>
+</div>
+
+<div class="profile">
+  <h4>AR/VR piano tutoring feedback — mini review (Frontiers VR 2023)</h4>
+  <p class="meta">Frontiers in Virtual Reality 2023 [Q1]</p>
+  <p>A review article that catalogues feedback modalities (MIDI / visual / audio / tactile) across 30+ AR/VR piano systems. Best single entry point if anyone in the team needs to understand the AR/VR side of the literature quickly.</p>
+</div>
+
+<div class="profile">
+  <h4>Skill-Adaptive Ghost Instructors (CHI 2026)</h4>
+  <p class="meta">CHI 2026 full paper</p>
+  <p>VR piano-learning study attacking the over-reliance problem that wait-mode-style continuous cueing creates. A semi-transparent "ghost hand" plays the reference performance; the system adapts its opacity to the learner's accuracy in real time — disappearing when the learner is keeping up. Within-subjects N=30, immediate + 10-min retention; Dynamic mode beat Static on retention and reduced over-reliance. Directly addresses a known weakness of Flowkey-/Synthesia-style designs and is worth tracking as a future PC feature.</p>
+</div>
+
+<div class="profile">
+  <h4>Lerch, Arthur, Pati, Gururani — Music Performance Analysis: An Interdisciplinary Review (TISMIR 2020)</h4>
+  <p class="meta">Georgia Tech · <em>Transactions of the International Society for Music Information Retrieval</em> 2020 (TISMIR, open-access ISMIR journal — Scimago quartile not verified)</p>
+  <p>The canonical survey of MPA. Covers performance-parameter measurement, mapping to performer intent / listener perception, and assessment. If PC is ever positioned in a paper or grant, this is the citation that defines the field PC sits in.</p>
+</div>
+
+<div class="profile">
+  <h4>Georgia Tech objective-descriptor series (Vidwans / Gururani / Pati / Lerch 2016–2018; Kim et al. CSEDU 2022)</h4>
+  <p class="meta">Georgia Tech (Lerch lab) + UPF MTG</p>
+  <p>A coherent body of work that frames performance assessment as a regression problem over <em>score-dependent</em> and <em>score-independent</em> audio features. Vidwans et al. 2017 established the feature framework; Gururani et al. 2018 analysed which descriptors predict which human-rater dimensions (musicality / note accuracy / rhythmic accuracy / tone quality); Pati et al. 2018 showed DNNs over the same inputs beat hand-crafted baselines. Kim, Ramoneda, Miron &amp; Serra (CSEDU 2022) review these specifically for piano-education contexts. Together they're the recipe-book for going beyond pitch+onset into "musicality" feedback.</p>
+</div>
+
+</div>
+
+<h2 id="takeaways">7. Takeaways for Piano Coach</h2>
+<ol>
+  <li><strong>The "score-visible diagnosis" niche is real and underserved.</strong> Tonara grades A–D but doesn't show you <em>where</em>. Yousician, Simply, Skoove, Playground all detect pitch+onset but don't judge <em>duration</em>. SmartMusic does all three but is locked behind school licensing and skewed toward band/orchestra. PC sitting at "polyphonic + microphone + per-note coloured feedback + practice report, self-serve and free-tier in browser" is a real gap.</li>
+  <li><strong>Wait-Mode is a design choice, not a default.</strong> Flowkey, Synthesia, Skoove, La Touche, Midiano, PianoVision, Pianu all use Wait Mode. SmartMusic and Piano Marvel ("Assess") <em>don't</em> — they let the cursor run with the metronome. PC has explicitly aligned with the SmartMusic camp; this is an opinionated and defensible choice but should be communicated as such in any pedagogical writing.</li>
+  <li><strong>Per-song multi-difficulty (Simply Piano-style) is rare.</strong> Only Simply Piano, Playground Sessions, and Tomplay's curated catalogue truly offer it. PC can either (a) source pre-made arrangements at multiple levels, or (b) auto-generate simplified arrangements from a single MusicXML — there's an open academic problem here (cf. Ramoneda et al., ESWA 2023 on score-difficulty classification, and Nakamura's "statistical piano reduction" arxiv 1808.05006).</li>
+  <li><strong>Loop is universal in commercial apps.</strong> If PC ships without it, it will read as immature. Soundslice's drag-to-loop UX is the gold standard.</li>
+  <li><strong>Teacher integration is a moat for school sales but irrelevant for self-learners.</strong> PC's first market is self-learners; building a teacher console is a Phase 7+ concern (after the MVP proves student-side retention).</li>
+  <li><strong>The duration-feedback gap is the most defensible specific feature claim.</strong> "We're the consumer app that <em>also</em> catches when you didn't hold the note long enough" is provably true vs Yousician/Simply/Skoove and aligns with what teachers in the Jiang et al. (ISMIR 2023) study said matters most.</li>
+  <li><strong>The academic basement is solid.</strong> Real-time audio-to-score alignment is a 30-year-old solved-enough problem (Raphael, Cont, Nakamura). PC's main technical risks are at the polyphonic transcription end (Basic Pitch latency), not at the alignment layer.</li>
+</ol>
+
+<h2 id="refs">8. References &amp; sources</h2>
+<p class="small">Commercial-app rows were cross-verified against vendor pages, third-party reviews and YouTube demonstrations. Academic rows cite the primary publication.</p>
+
+<h3>Commercial — official + verification</h3>
+<ul class="refs">
+  <li>Yousician — <a href="https://yousician.com/piano">yousician.com/piano</a>; review confirming no duration check: <a href="https://americansongwriter.com/best-piano-learning-apps/">Americansongwriter best-of</a>; practice mode confirmation: <a href="https://support.yousician.com/hc/en-us/articles/115005259945-The-best-way-to-practice-piano">Yousician support</a></li>
+  <li>Simply Piano — <a href="https://www.hellosimply.com/simply-piano">hellosimply.com</a>; level structure: <a href="https://www.pianodreamers.com/simply-piano-review/">Piano Dreamers</a>; PLAY unlock criteria: <a href="https://piano-help.hellosimply.com/en/articles/7943680-understanding-play">Simply Piano help</a></li>
+  <li>Flowkey — <a href="https://www.musicradar.com/reviews/flowkey-review">MusicRadar review</a>; wait-mode + loop: <a href="https://danhon.substack.com/p/flowkey-review">DanHon review</a>; <a href="https://pianistscompass.com/reviews/apps/flowkey/">Pianist's Compass</a></li>
+  <li>Skoove — <a href="https://www.skoove.com/">skoove.com</a>; <a href="https://americansongwriter.com/skoove-review/">Americansongwriter review</a>; loop +  MIDI: <a href="https://pianoers.com/skoove-review/">Pianoers</a></li>
+  <li>SmartMusic / MakeMusic Cloud — <a href="https://www.makemusic.com/">makemusic.com</a>; tolerance presets &amp; green/red feedback: <a href="https://help.makemusic.com/hc/en-us/articles/360026213774">MakeMusic help</a>; teacher console: <a href="https://www.makeasong.co/smartmusic-8/">10 features every music teacher</a></li>
+  <li>Piano Marvel — <a href="https://pianomarvel.com/en/">pianomarvel.com</a>; modes &amp; SASR: <a href="https://www.piano-tutorials.com/lesson/piano-marvel-review">Piano Tutorials review</a></li>
+  <li>Synthesia — <a href="https://synthesiagame.com/">synthesiagame.com</a>; Wait &amp; See: <a href="https://tools.aiformusic.org/knowledgebase/articles/synthesia-interactive-midi-based-piano-learning-and-practice-software">AIforMusic knowledgebase</a></li>
+  <li>Tomplay — <a href="https://tomplay.com/how-it-works">tomplay.com/how-it-works</a>; Wait Mode + loop: <a href="https://www.pedaplus.com/review-tomplay-interactive-sheet-music/">Piano Pedagogy Plus</a></li>
+  <li>Tonara — <a href="https://www.tonara.com/">tonara.com</a>; Compare Recording details: <a href="https://www.tonara.com/helpcenter/knowledge-base/whats-a-compare-recording-assignment/">Tonara help-centre</a>; A–D grading: <a href="https://www.thestrad.com/accessories/the-tonara-teaching-and-practice-app/8477.article">The Strad</a></li>
+  <li>Playground Sessions — <a href="https://www.playgroundsessions.com/">playgroundsessions.com</a>; mic mode: <a href="https://apps.apple.com/us/app/playground-fun-piano-lessons/id1139846930">App Store listing</a></li>
+  <li>Melodics — <a href="https://melodics.com/midi-keyboard">melodics.com/midi-keyboard</a>; timing feedback labels: <a href="https://prosoundpicks.com/melodics-review/">ProSoundPicks 2025 review</a></li>
+  <li>Midiano — <a href="https://midiano.com/">midiano.com</a>; source: <a href="https://github.com/Bewelge/MIDIano">github.com/Bewelge/MIDIano</a></li>
+  <li>La Touche Musicale — <a href="https://latouchemusicale.com/en/">latouchemusicale.com</a>; MIDI features: <a href="https://latouchemusicale.com/en/features/midi-keyboard-software/">MIDI keyboard page</a></li>
+  <li>PianoVision — <a href="https://www.pianovision.com/">pianovision.com</a>; MR mechanics: <a href="https://www.uploadvr.com/pianovision-impressions-quest-2/">UploadVR</a></li>
+  <li>Pianu — <a href="https://pianu.com/">pianu.com</a></li>
+  <li>Soundslice — <a href="https://www.soundslice.com/features/">soundslice.com/features</a>; loop UX: <a href="https://www.soundslice.com/blog/104/introducing-the-loop-button/">Soundslice blog</a></li>
+  <li>Pianote — <a href="https://www.pianote.com/">pianote.com</a>; <a href="https://pianistscompass.com/reviews/apps/best-online-piano-lessons/">Pianist's Compass review</a></li>
+  <li>Hoffman Academy — <a href="https://www.hoffmanacademy.com/">hoffmanacademy.com</a>; lack of real-time feedback: <a href="https://www.pianodreamers.com/hoffman-academy-review/">Piano Dreamers</a></li>
+  <li>Piano Maestro (JoyTunes) — <a href="https://teachers.hellosimply.com/apps">teachers.hellosimply.com/apps</a>; <a href="https://www.commonsense.org/education/reviews/piano-maestro-by-joytunes">Common Sense Education review</a>; <a href="https://www.joytunes.com/sheetmusic/PMTeacherGuideline.pdf">teacher guideline PDF</a></li>
+  <li>MuseFlow — <a href="https://www.museflow.ai/">museflow.ai</a>; sight-reading methodology + green/yellow/red feedback: <a href="https://www.museflow.ai/blog/best-sight-reading-app-for-beginners">MuseFlow blog</a></li>
+  <li>Yamaha Smart Pianist — <a href="https://usa.yamaha.com/products/musical_instruments/pianos/apps/smart_pianist/features.html">Yamaha USA features page</a>; <a href="https://manual.yamaha.com/mi/app/smartpianist/en/">User guide</a></li>
+  <li>Casio Chordana Play — <a href="https://web.casio.com/app/en/play/top.html">web.casio.com</a>; <a href="https://web.casio.com/app/en/play/manual/ChordanaPlay-manual-en.pdf">manual</a></li>
+  <li>OnlinePianist — <a href="https://apps.apple.com/us/app/onlinepianist-piano-songs/id642104967">App Store</a></li>
+</ul>
+
+<h3>Academic — primary sources</h3>
+<ul class="refs">
+  <li>Dannenberg, R. B., Sanchez, M., Joseph, A. et al. (1990–1993). <em>The Piano Tutor</em>. <a href="https://www.cs.cmu.edu/~rbd/bib-ptutor.html">CMU bibliography</a>. Results paper: <a href="https://www.cs.cmu.edu/~rbd/papers/Results-PTutor-BATS-1993.pdf">PDF</a></li>
+  <li>Raphael, C. (2001). Music Plus One: A System for Expressive and Flexible Musical Accompaniment. <em>ICMC</em>. <a href="https://music.informatics.indiana.edu/~craphael/music_plus_one/index.html">Project page</a></li>
+  <!-- Cont 2010 TPAMI moved to the detailed citation below (Round 2 addition with page range + PubMed link) -->
+  <li>Nakamura, E., Yoshii, K., &amp; Katayose, H. (2017). Performance Error Detection and Post-Processing for Fast and Accurate Symbolic Music Alignment. <em>ISMIR 2017</em>. <a href="https://eita-nakamura.github.io/articles/EN_etal_ErrorDetectionAndRealignment_ISMIR2017.pdf">PDF</a>. Tool: <a href="https://midialignment.github.io/">midialignment.github.io</a></li>
+  <li>Xiao, X. &amp; Ishii, H. (2011). MirrorFugue: Communicating Hand Gesture in Remote Piano Collaboration. <em>TEI 2011</em>. <a href="https://web.media.mit.edu/~x_x/mirrorfugue/mirrorfugue_tei.pdf">PDF</a></li>
+  <li>Gerry, L., Dahl, S., &amp; Serafin, S. (2019). ADEPT: Exploring the Design, Pedagogy, and Analysis of a Mixed Reality Application for Piano Training. <em>SMC 2019</em>. <a href="https://www.smc2019.uma.es/articles/P2/P2_05_SMC2019_paper.pdf">PDF</a></li>
+  <li>(2023) Following the Master's Hands: Capturing Piano Performances for Mixed Reality Piano Learning Applications. <em>CHI EA 2023</em>. <a href="https://dl.acm.org/doi/10.1145/3544549.3585838">DOI</a> · <a href="https://dspace.mit.edu/bitstream/handle/1721.1/150654/3544549.3585838.pdf">MIT Open Access PDF</a></li>
+  <li>Arslan, P.-P., Noh, H., Tamashiro, M., &amp; Xiao, X. (2026). ReTouche: Embodied Representations for Self-Guided Piano Learning. <em>CHI 2026</em>. <a href="https://doi.org/10.1145/3772318.3791044">DOI 10.1145/3772318.3791044</a></li>
+  <li>Park, J., Kim, J. et al. (2024). Piano performance evaluation dataset with multilevel perceptual features. <em>Scientific Reports</em> 14:23002 [Q1]. <a href="https://www.nature.com/articles/s41598-024-73810-0">Nature</a></li>
+  <li>Jiang, Y. et al. (2023). Expert and Novice Evaluations of Piano Performances: Criteria for Computer-Aided Feedback. <em>ISMIR 2023</em>. <a href="https://archives.ismir.net/ismir2023/paper/000043.pdf">PDF</a></li>
+  <li>Deja, J. A. et al. (2025). ImproVisAR: designing augmented reality piano roll for teaching improvisation. <em>Virtual Reality</em> 29 [Q1]. <a href="https://link.springer.com/article/10.1007/s10055-025-01215-z">Springer</a></li>
+  <li>Feedback in augmented and virtual reality piano tutoring systems: a mini review (2023). <em>Frontiers in Virtual Reality</em> [Q1]. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2023.1207397/full">Frontiers</a></li>
+  <li>Ramoneda, P. et al. (2023). Combining piano performance dimensions for score difficulty classification. <em>Expert Systems with Applications</em> [Q1]. <a href="https://www.sciencedirect.com/science/article/pii/S0957417423022789">ScienceDirect</a></li>
+  <li>Cont, A. (2010). A Coupled Duration-Focused Architecture for Real-Time Music-to-Score Alignment. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 32(6): 974-987 [Q1]. <a href="https://hal.science/hal-00479737">HAL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20431125/">PubMed</a></li>
+  <li>Lerch, A., Arthur, C., Pati, A. &amp; Gururani, S. (2020). An Interdisciplinary Review of Music Performance Analysis. <em>TISMIR</em> 3(1) (open-access journal of ISMIR). <a href="https://transactions.ismir.net/articles/10.5334/tismir.53">DOI</a> · <a href="https://arxiv.org/pdf/2104.09018">preprint</a></li>
+  <li>Vidwans, A., Gururani, S., Wu, C.-W., Subramanian, V., Swaminathan, R. V. &amp; Lerch, A. (2017). Objective descriptors for the assessment of student music performances. <em>AES Conference on Semantic Audio</em>. <a href="https://musicinformatics.gatech.edu/wp-content_nondefault/uploads/2017/06/Vidwans-et-al_2017_Objective-descriptors-for-the-assessment-of-student-music-performances.pdf">PDF</a></li>
+  <li>Gururani, S., Pati, A., Wu, C.-W. &amp; Lerch, A. (2018). Analysis of Objective Descriptors for Music Performance Assessment. <em>ICMPC/ESCOM</em>. <a href="https://musicinformatics.gatech.edu/wp-content_nondefault/uploads/2018/06/Gururani-et-al.-2018-Analysis-of-Objective-Descriptors-for-Music-Perfor.pdf">PDF</a></li>
+  <li>Pati, A., Gururani, S. &amp; Lerch, A. (2018). Assessment of Student Music Performances Using Deep Neural Networks. <em>Applied Sciences</em> 8(4) [Q2]. <a href="https://www.mdpi.com/2076-3417/8/4/507">MDPI</a></li>
+  <li>Kim, H., Ramoneda, P., Miron, M. &amp; Serra, X. (2022). An Overview of Automatic Piano Performance Assessment within the Music Education Context. <em>CSEDU 2022</em>. <a href="https://doi.org/10.5220/0011137600003182">DOI 10.5220/0011137600003182</a></li>
+  <li>(2026) Skill-Adaptive Ghost Instructors: Enhancing Retention and Reducing Over-Reliance in VR Piano Learning. <em>CHI 2026</em>. <a href="https://arxiv.org/abs/2603.06253">arXiv 2603.06253</a></li>
+</ul>
+
+<h2 id="verification">9. Verification log</h2>
+<p>Four verification passes were done on the original draft. Round 2 cross-checked feature claims and added missing competitors/papers. Round 3 (pre-PR) verified specific citation details (venues, DOIs, article numbers, dataset counts, journal quartiles) and corrected three errors. Round 4 added the <em>Fingering / hand display</em> dimension after interview feedback that piano teachers care about fingering as much as pitch/timing, and re-verified the per-product fingering claims against vendor docs + reviews + YouTube demos.</p>
+
+<h3>Round 4 additions (Fingering / hand display dimension)</h3>
+<ul>
+  <li><strong>New dimension added to both tables:</strong> commercial table now has <em>Fingering / hand display</em>; academic table has <em>Hand / gesture display</em> in the equivalent slot.</li>
+  <li><strong>Verified ✓ (full):</strong> Flowkey (real-pianist video synced above score — strongest in market), Yousician (finger numbers + hand colour-coding), Simply Piano (finger numbers always on, can't toggle off), Skoove (finger numbers + "Ode to Joy &amp; Finger Numbers" lesson), Piano Marvel (scaffolded numbers that gradually drop), Synthesia (Finger Hint Numbers on falling notes — author-editable metadata), Tomplay (curated official fingerings per edition + tap-to-see-key), PianoVision (number hints on simpler tunes), Piano Maestro (method-book conventions), OnlinePianist (animated finger position per note), Soundslice (staff + visual keyboard renderers), Pianote (live-teacher hand video), Hoffman Academy (finger-numbers-as-topic in videos).</li>
+  <li><strong>Verified ◐ (partial / conditional):</strong> SmartMusic (depends on the published edition; band/method-book content carries fingerings, free-form piano less so), Playground Sessions (some content + David Sides video), La Touche Musicale (uneven catalogue coverage), Pianu (some lessons only), Yamaha Smart Pianist + Casio Chordana Play (inherited from source MIDI), Piano Tutor (multimedia "remedy" could include fingering tips), ImproVisAR (AR cues but not hand visualisation per se), Frontiers VR review (surveys systems that <em>do</em> hand display).</li>
+  <li><strong>Verified ✗ (none):</strong> Tonara (PDF-only score), Melodics (falling-note only), Midiano (auto-generated sheet rarely has fingering), MuseFlow (AI-generated phrases without fingering layer), and most pure score-following research (Music Plus One, Antescofo, Nakamura, PercePiano, Expert &amp; Novice, Lerch survey, Georgia Tech series).</li>
+  <li><strong>Key competitive insight:</strong> Flowkey's hand-position video (referenced in the user's interview with piano teachers — see e.g. <a href="https://www.youtube.com/watch?v=PEKtJAQ90uE">this demo</a>) is the most distinctive feature of the consumer market on this axis. No other consumer app shows a synced master-pianist hand video. Academic systems do (MirrorFugue, ADEPT, Following the Master's Hands, ReTouche, Skill-Adaptive Ghost) but require special hardware (Disklavier or VR HMD). The opportunity for Piano Coach: <em>if</em> the team wants to take this dimension seriously without hardware overhead, the achievable design is a side-by-side reference-video pane (in the style of Flowkey) plus per-note finger numbers rendered on the OSMD score from MusicXML fingering elements.</li>
+  <li><strong>Note on MusicXML:</strong> the MusicXML format already supports a <code>&lt;fingering&gt;</code> element. OSMD renders it. The piano-coach project already has the rendering plumbing — what's missing is whether sourced scores carry the fingering data. Library curation matters.</li>
+</ul>
+
+<h3>Round 3 corrections (citation pass)</h3>
+<ul>
+  <li><strong>Piano Tutor first venue — corrected.</strong> Earlier draft cited "ACM CHI 1990". The CMU Piano Tutor bibliography page confirms the first publication was actually <em>ICMC 1990</em> in Glasgow ("An Expert System for Teaching Piano to Novices"), accompanied by a journal article in <em>Interface / JNMR</em> 19(2-3) the same year. Subsequent venues: 1992 Multimedia Symposium + ACM Press book chapter; 1993 BATS results paper. Fixed in both the row and the profile.</li>
+  <li><strong>TISMIR Q1 pill — removed.</strong> Earlier draft labelled the Lerch et al. 2020 TISMIR review as Q1. TISMIR (open-access journal of ISMIR, founded 2018) does have a Scimago page (ID 21101092537) but I couldn't confirm its current quartile from a direct fetch (403). The pill is removed and the meta line reworded to "open-access ISMIR journal — Scimago quartile not verified". The paper is still the canonical MPA survey regardless of quartile.</li>
+  <li><strong>PercePiano annotation count — corrected.</strong> Earlier draft said 12,736 annotations. The published PMC version of the article confirms <strong>12,652 individual annotations</strong> across 1,202 segments. Fixed in table, profile, and any other references. Article number Sci. Rep. 14:23002 is now verified.</li>
+  <li><strong>Re-verified and unchanged:</strong> Cont 2010 TPAMI 32(6):974-987 (confirmed via HAL + PubMed); ReTouche CHI 2026 DOI 10.1145/3772318.3791044; Skill-Adaptive Ghost Instructors arXiv 2603.06253 (March 2026 submission, Hsieh/Visser/Eisemann/Marroquim at TU Delft, accepted to CHI 2026); Music Plus One ICMC 2001 (Havana); Antescofo IEEE TPAMI 2010.</li>
+</ul>
+
+<h3>Round 2 corrections (initial verification pass)</h3>
+<p>This second pass cross-checked every claim above against at least two independent sources and called out where the evidence is thin. The Q1 status of academic entries was checked against the Scimago Journal Rank where the journal exists in Scimago.</p>
+<ul>
+  <li><strong>Yousician — "ignores note duration" (still true in 2026):</strong> confirmed by Yousician's own support page noting that bar length is a <em>visual</em> hint for release timing, plus multiple 2024–2026 third-party reviews repeating the critique that the engine doesn't grade duration. No release notes or changelog disputes this.</li>
+  <li><strong>SmartMusic Wait Mode — corrected:</strong> first revision said "No" flatly. SmartMusic <em>does</em> support "Wait for Note On / End of Note / Foot Pedal" markers, but these are <em>accompaniment</em>-sync markers placed in the score author's source (typically at fermatas / cadenzas / ad-lib passages), <em>not</em> a learner-facing "pause until the right note is played" pedagogy. Wait-Mode cell now distinguishes the two.</li>
+  <li><strong>Simply Piano course names ("Essentials / Intermediate / Pre-Advanced"):</strong> confirmed against the official Simply Piano Help Center "Choose your course path" page. Same source confirms that the PLAY song library opens up partway through the curriculum (80% of Essentials III or 30% of any later course), and that progress also unlocks Trinity College London certificates (E III → Initial Grade, Int IV → Grade 1, PA II → Grade 2) — interesting comparative angle not in the table.</li>
+  <li><strong>Tonara on-score error positions — softened:</strong> first revision asserted "neither teacher nor student sees where on the score". The Tonara help-center article and the YouTube tutorial confirm the surfaced output is the four A–D dimensional scores plus the raw audio recording; on-score error visualisation isn't documented in public sources but absence of evidence isn't conclusive. Wording softened accordingly.</li>
+  <li><strong>Skoove Wait Mode — confirmed:</strong> direct quote from a 2025 review confirms "instead of the blue line passing over the notes, it will wait until you play the correct notes".</li>
+  <li><strong>Tomplay Wait Mode — confirmed:</strong> Tomplay's own help-center "Practice Modes" page explicitly defines Play Along / Wait Mode / Smart Page Turn; multiple 2025 YouTube reviews demonstrate Wait Mode working.</li>
+  <li><strong>Flowkey loop — confirmed:</strong> 2025–2026 reviews confirm the loop function and that the demo video also loops alongside the score.</li>
+  <li><strong>Cont 2010 TPAMI paper title and citation:</strong> confirmed in HAL + PubMed records — "A Coupled Duration-Focused Architecture for Real-Time Music-to-Score Alignment", <em>IEEE TPAMI</em> 32(6): 974-987.</li>
+  <li><strong>ReTouche CHI 2026 DOI:</strong> confirmed as 10.1145/3772318.3791044, authors Arslan, Noh, Tamashiro, Xiao.</li>
+  <li><strong>PercePiano 2024 Scientific Reports article number:</strong> confirmed as <em>Sci. Rep.</em> 14:23002 in the Nature article URL.</li>
+  <li><strong>Pianu pricing — corrected:</strong> first revision said "Freemium". Actual is 7-day trial → US$9.99 / mo or US$99 / yr. Also supports user MIDI upload (was missing).</li>
+  <li><strong>New commercial entries added in revision 2:</strong> Piano Maestro (JoyTunes — kids method-book channel), MuseFlow (AI sight-reading-first, MIDI-only, green/yellow/red feedback), Yamaha Smart Pianist (manufacturer companion, no real-time error detection — Roland Piano Partner 2 and Korg Module share the same lane), Casio Chordana Play (manufacturer companion + scoring), OnlinePianist (video lessons + live note-mirror UI).</li>
+  <li><strong>New academic entries added in revision 2:</strong> Skill-Adaptive Ghost Instructors (CHI 2026, VR piano, attacks the over-reliance flaw of wait-mode), Lerch et al. TISMIR 2020 MPA survey (quartile removed in round 3 — see above), Georgia Tech objective-descriptor series (Vidwans 2017 / Gururani 2018 / Pati 2018 / Kim et al. CSEDU 2022).</li>
+  <li><strong>Confidence levels:</strong>
+    <ul>
+      <li><em>High</em> — feature claims verified against two or more independent sources (vendor page + third-party review or two third-party reviews). Most rows fall here.</li>
+      <li><em>Medium</em> — Pianu detailed feature claims (only one detailed review surfaced); Tonara on-score visibility (absence of evidence); OnlinePianist exact feedback semantics (one source paraphrasing app behaviour).</li>
+      <li><em>Low</em> — none in the current set after revision 2. If you (or codex's verification pass) find a contradiction, the most likely failure modes are: (a) a 2026 update to Yousician / Simply Piano that added duration grading and that I missed, and (b) Tonara having an internal on-score visualisation that just isn't in the public docs.</li>
+    </ul>
+  </li>
+  <li><strong>Out-of-scope products explicitly considered and excluded:</strong> Note Rush (note-flashcard, not score-based), MuseScore (notation editor with playback; doesn't listen), various photo-OMR tools (PlayScore, NotateMe — they import notation but don't grade playing), tuner-only apps, ear-training apps.</li>
+</ul>
+
+<p class="small" style="margin-top:24px">Companion document: <code>../DEVELOPMENT.md</code>. Maintained alongside the Piano Coach project. Pull requests welcome.</p>
+
+</body>
+</html>
